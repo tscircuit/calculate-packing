@@ -1,4 +1,5 @@
 import type { GraphicsObject } from "graphics-debug"
+import { findValidInitialPlacement } from "./findValidInitialPlacement"
 import { setPackedComponentPadCenters } from "./setPackedComponentPadCenters"
 import { sortComponentQueue } from "./sortComponentQueue"
 import { SingleComponentPackSolver } from "../SingleComponentPackSolver/SingleComponentPackSolver"
@@ -10,11 +11,6 @@ import type {
   PackInput,
 } from "../types"
 import { getColorForString } from "lib/testing/createColorMapFromStrings"
-import { computeDistanceBetweenBoxes } from "@tscircuit/math-utils"
-import { getComponentCollisionBoxes } from "./getComponentCollisionBoxes"
-import { getComponentBounds } from "../geometry/getComponentBounds"
-import { isPointInPolygon } from "../math/isPointInPolygon"
-import { getPolygonCentroid } from "../math/getPolygonCentroid"
 
 export class PackSolver2 extends BaseSolver {
   declare activeSubSolver: SingleComponentPackSolver | null | undefined
@@ -91,97 +87,33 @@ export class PackSolver2 extends BaseSolver {
 
   private packFirstComponent(): void {
     const firstComponentToPack = this.unpackedComponentQueue.shift()!
-
-    // If boundary outline exists, use its geometric centroid as the starting position
-    let initialPosition = { x: 0, y: 0 }
-    if (
-      this.packInput.boundaryOutline &&
-      this.packInput.boundaryOutline.length >= 3
-    ) {
-      initialPosition = getPolygonCentroid(this.packInput.boundaryOutline)
-    }
-
-    const newPackedComponent: PackedComponent = {
-      ...firstComponentToPack,
-      center: initialPosition,
-      ccwRotationOffset:
-        firstComponentToPack.ccwRotationOffset ??
-        firstComponentToPack.availableRotationDegrees?.[0] ??
-        0,
-      pads: firstComponentToPack.pads.map((p) => ({
-        ...p,
-        absoluteCenter: { x: 0, y: 0 },
-      })),
-    }
-
-    setPackedComponentPadCenters(newPackedComponent)
-
-    // If there are obstacles, ensure at least minGap clearance; otherwise fall back to outline-based placement
     const obstacles = this.packInput.obstacles ?? []
-    const newComponentBoxes = getComponentCollisionBoxes(newPackedComponent)
-    const tooCloseToObstacles = obstacles.some((obs) => {
-      const obsBox = {
-        center: { x: obs.absoluteCenter.x, y: obs.absoluteCenter.y },
-        width: obs.width,
-        height: obs.height,
-      }
-      return newComponentBoxes.some((box) => {
-        const { distance } = computeDistanceBetweenBoxes(box, obsBox)
-        return distance + 1e-6 < this.packInput.minGap
-      })
+    const { valid, fallback } = findValidInitialPlacement({
+      component: firstComponentToPack,
+      minGap: this.packInput.minGap,
+      obstacles,
+      bounds: this.packInput.bounds,
+      boundaryOutline: this.packInput.boundaryOutline,
     })
 
-    // Check if component is outside boundary outline
-    let outsideBoundaryOutline = false
-    if (
-      this.packInput.boundaryOutline &&
-      this.packInput.boundaryOutline.length >= 3
-    ) {
-      const componentBounds = getComponentBounds(newPackedComponent, 0)
-
-      // Check if all pads are within the boundary outline
-      const allPadsInside = newPackedComponent.pads.every((pad) =>
-        isPointInPolygon(pad.absoluteCenter, this.packInput.boundaryOutline!),
-      )
-
-      // Also check corners of component bounds
-      const cornersInside = [
-        { x: componentBounds.minX, y: componentBounds.minY },
-        { x: componentBounds.minX, y: componentBounds.maxY },
-        { x: componentBounds.maxX, y: componentBounds.minY },
-        { x: componentBounds.maxX, y: componentBounds.maxY },
-      ].every((corner) =>
-        isPointInPolygon(corner, this.packInput.boundaryOutline!),
-      )
-
-      outsideBoundaryOutline = !allPadsInside || !cornersInside
-    }
-
-    if (!tooCloseToObstacles && !outsideBoundaryOutline) {
-      this.packedComponents.push(newPackedComponent)
+    if (valid) {
+      this.packedComponents.push(valid)
       return
     }
 
-    // Attempt to place along obstacle outlines using the SingleComponentPackSolver
     const fallbackSolver = new SingleComponentPackSolver({
       packedComponents: [],
       componentToPack: firstComponentToPack,
       packPlacementStrategy: this.packInput.packPlacementStrategy,
       minGap: this.packInput.minGap,
-      obstacles: obstacles,
+      obstacles,
       bounds: this.packInput.bounds,
       boundaryOutline: this.packInput.boundaryOutline,
       weightedConnections: this.packInput.weightedConnections,
     })
     fallbackSolver.solve()
     const result = fallbackSolver.getResult()
-    if (result) {
-      this.packedComponents.push(result)
-    } else {
-      // Fallback: place at center even if it violates constraints (should rarely happen)
-      // This typically indicates impossible constraints (e.g., component too large for boundary)
-      this.packedComponents.push(newPackedComponent)
-    }
+    this.packedComponents.push(result ?? fallback)
   }
 
   override _step() {

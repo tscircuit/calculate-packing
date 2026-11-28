@@ -17,6 +17,7 @@ import type {
 } from "../types"
 import { isStrongConnection } from "../utils/isStrongConnection"
 import { checkOverlapWithPackedComponents } from "lib/PackSolver2/checkOverlapWithPackedComponents"
+import { findValidInitialPlacement } from "lib/PackSolver2/findValidInitialPlacement"
 import { getComponentCollisionBoxes } from "lib/PackSolver2/getComponentCollisionBoxes"
 import { computeDistanceBetweenBoxes, type Bounds } from "@tscircuit/math-utils"
 import { isPointInPolygon } from "lib/math/isPointInPolygon"
@@ -133,34 +134,19 @@ export class SingleComponentPackSolver extends BaseSolver {
   }
 
   private executeOutlinePhase() {
-    // Special case: if no packed components, attempt center; if too close to obstacles, fall back to outline-based placement
     if (this.packedComponents.length === 0) {
-      const availableRotations = this.componentToPack
-        .availableRotationDegrees ?? [0, 90, 180, 270]
-      const position = { x: 0, y: 0 }
-      const rotation = availableRotations[0] ?? 0
-
-      // Build candidate at center and verify obstacle clearance
-      const candidate = this.createPackedComponent(position, rotation)
-      const candidateBoxes = getComponentCollisionBoxes(candidate)
-      const tooCloseToObstacles = (this.obstacles ?? []).some((obs) => {
-        const obsBox = {
-          center: { x: obs.absoluteCenter.x, y: obs.absoluteCenter.y },
-          width: obs.width,
-          height: obs.height,
-        }
-        return candidateBoxes.some((box) => {
-          const { distance } = computeDistanceBetweenBoxes(box, obsBox)
-          return distance + 1e-6 < this.minGap
-        })
+      const { valid } = findValidInitialPlacement({
+        component: this.componentToPack,
+        minGap: this.minGap,
+        obstacles: this.obstacles ?? [],
+        bounds: this.bounds,
+        boundaryOutline: this.boundaryOutline,
       })
-
-      if (!tooCloseToObstacles) {
-        this.outputPackedComponent = candidate
+      if (valid) {
+        this.outputPackedComponent = valid
         this.solved = true
         return
       }
-      // Otherwise, fall through to outline construction using obstacles
     }
 
     // Construct outlines from packed components (and obstacles)
