@@ -27,14 +27,23 @@ function closestPointOnSegAToSegB(
   const e = dot(v, w0)
   const EPS = 1e-12
 
+  if (a === 0 || c === 0) {
+    const sParam = a > 0 ? clamp(-d / a, 0, 1) : 0
+    const tParam = a === 0 && c > 0 ? clamp(e / c, 0, 1) : 0
+    const closestA = add(p, mul(u, sParam))
+    const closestB = add(r, mul(v, tParam))
+    const diff = sub(closestA, closestB)
+    return { pointA: closestA, paramA: sParam, dist2: dot(diff, diff) }
+  }
+
   const D = a * c - b * b // denominator
   let sN: number
   let tN: number
   let sD = D
   let tD = D
 
-  // Parallel? – fall back to endpoint projection
-  if (D < EPS) {
+  // Parallel? – compare sin²(θ) = D / (a * c) so short segments stay scale-invariant
+  if (D <= EPS * a * c) {
     sN = 0
     sD = 1
     tN = e
@@ -67,11 +76,11 @@ function closestPointOnSegAToSegB(
     sD = a
   }
 
-  const sParam = sD > EPS ? sN / sD : 0
+  const sParam = sD > 0 ? sN / sD : 0
   const closestA = add(p, mul(u, sParam))
 
   // distance²
-  const tParam = tD > EPS ? tN / tD : 0
+  const tParam = tD > 0 ? tN / tD : 0
   const closestB = add(r, mul(v, tParam))
   const diff = sub(closestA, closestB)
 
