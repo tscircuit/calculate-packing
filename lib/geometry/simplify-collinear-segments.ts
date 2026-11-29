@@ -44,9 +44,13 @@ export function simplifyCollinearSegments(
       continue
     }
 
-    // Check if the segments are collinear using cross product
-    // We need to check if the three points (currentSegmentStart, currentSegmentEnd, nextEnd) are collinear
+    // Check if the segments are collinear and codirectional
     const crossProduct = cross(currentSegmentStart, currentSegmentEnd, nextEnd)
+    const dotProduct =
+      (currentSegmentEnd.x - currentSegmentStart.x) *
+        (nextEnd.x - currentSegmentEnd.x) +
+      (currentSegmentEnd.y - currentSegmentStart.y) *
+        (nextEnd.y - currentSegmentEnd.y)
 
     // Use a tolerance that scales with the segment lengths to avoid issues with long segments
     const segLen1 = Math.hypot(
@@ -60,11 +64,11 @@ export function simplifyCollinearSegments(
     // Cross product scales with the product of segment lengths, so scale tolerance accordingly
     const scaledTolerance = Math.max(tolerance, tolerance * segLen1 * segLen2)
 
-    if (Math.abs(crossProduct) < scaledTolerance) {
-      // Segments are collinear, extend the current segment
+    if (Math.abs(crossProduct) < scaledTolerance && dotProduct >= 0) {
+      // Segments are collinear in the same direction, extend the current segment
       currentSegmentEnd = nextEnd
     } else {
-      // Not collinear, save current segment and start new one
+      // Not codirectionally collinear, save current segment and start new one
       simplified.push([currentSegmentStart, currentSegmentEnd])
       currentSegmentStart = nextStart
       currentSegmentEnd = nextEnd
@@ -74,10 +78,10 @@ export function simplifyCollinearSegments(
   // Handle the last segment and potential wrap-around for closed outlines
   if (outline.length > 2) {
     const firstSegment = simplified[0]
-    const lastSegmentCandidate = [
+    const lastSegmentCandidate: Segment = [
       currentSegmentStart,
       currentSegmentEnd,
-    ] as Segment
+    ]
 
     // Check if last segment can merge with the first segment (for closed outlines)
     if (firstSegment && simplified.length > 0) {
@@ -88,12 +92,17 @@ export function simplifyCollinearSegments(
         Math.abs(currentSegmentEnd.y - firstSegment[0].y) < connectionTolerance
 
       if (isLastConnectedToFirst) {
-        // Check if they're collinear using scaled tolerance
+        // Check if they're collinear and codirectional using scaled tolerance
         const crossProduct = cross(
           currentSegmentStart,
           currentSegmentEnd,
           firstSegment[1],
         )
+        const dotProduct =
+          (currentSegmentEnd.x - currentSegmentStart.x) *
+            (firstSegment[1].x - currentSegmentEnd.x) +
+          (currentSegmentEnd.y - currentSegmentStart.y) *
+            (firstSegment[1].y - currentSegmentEnd.y)
 
         // Scale tolerance with segment lengths to avoid issues with long segments
         const segLen1 = Math.hypot(
@@ -109,7 +118,7 @@ export function simplifyCollinearSegments(
           tolerance * segLen1 * segLen2,
         )
 
-        if (Math.abs(crossProduct) < scaledTolerance) {
+        if (Math.abs(crossProduct) < scaledTolerance && dotProduct >= 0) {
           // Merge last segment with first segment
           simplified[0] = [currentSegmentStart, firstSegment[1]]
         } else {
