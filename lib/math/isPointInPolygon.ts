@@ -26,6 +26,18 @@ export function isPointInPolygon(
     const yi = poly[i]!.y
     const xj = poly[j]!.x
     const yj = poly[j]!.y
+    const dx = xj - xi
+    const dy = yj - yi
+    const lengthSq = dx * dx + dy * dy
+    if (lengthSq === 0) {
+      if (Math.hypot(point.x - xi, point.y - yi) <= 1e-9) return true
+      continue
+    }
+    const projection = ((point.x - xi) * dx + (point.y - yi) * dy) / lengthSq
+    const clampedProjection = Math.max(0, Math.min(1, projection))
+    const closestX = xi + clampedProjection * dx
+    const closestY = yi + clampedProjection * dy
+    if (Math.hypot(point.x - closestX, point.y - closestY) <= 1e-9) return true
 
     const intersect =
       yi > point.y !== yj > point.y &&
