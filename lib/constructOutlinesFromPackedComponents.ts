@@ -102,9 +102,18 @@ const createPadPolygons = (
   component: PackedComponent,
   minGap: number,
 ): PadShape[] => {
+  const angleRad = (component.ccwRotationOffset * Math.PI) / 180
+  const normalizedRotation = ((component.ccwRotationOffset % 360) + 360) % 360
+  const shouldSwapDimensions =
+    normalizedRotation === 90 || normalizedRotation === 270
+
   return component.pads.map((pad) => {
-    const hw = pad.size.x / 2 + minGap
-    const hh = pad.size.y / 2 + minGap
+    // setPackedComponentPadCenters already swaps pad.size for 90/270 deg,
+    // so restore local dimensions before rotating localCorners into world space.
+    const localWidth = shouldSwapDimensions ? pad.size.y : pad.size.x
+    const localHeight = shouldSwapDimensions ? pad.size.x : pad.size.y
+    const hw = localWidth / 2 + minGap
+    const hh = localHeight / 2 + minGap
 
     const localCorners = [
       { x: pad.offset.x - hw, y: pad.offset.y - hh },
@@ -114,10 +123,7 @@ const createPadPolygons = (
     ]
 
     const worldCorners = localCorners.map((corner) => {
-      const rotated = rotatePoint(
-        corner,
-        (component.ccwRotationOffset * Math.PI) / 180,
-      )
+      const rotated = rotatePoint(corner, angleRad)
       return {
         x: rotated.x + component.center.x,
         y: rotated.y + component.center.y,
