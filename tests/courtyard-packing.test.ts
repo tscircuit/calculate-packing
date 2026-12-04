@@ -304,3 +304,162 @@ test("convertPackOutputToPackInput preserves courtyard field", () => {
     height: 4,
   })
 })
+
+test("convertCircuitJsonToPackOutput accounts for pcb_courtyard_rect ccw_rotation", () => {
+  const makeCircuit = (ccwRotation: number) =>
+    [
+      {
+        type: "source_group",
+        source_group_id: "root",
+        name: "root",
+      },
+      {
+        type: "source_component",
+        source_component_id: "sc1",
+        source_group_id: "root",
+        name: "U1",
+        ftype: "simple_chip",
+      },
+      {
+        type: "pcb_component",
+        pcb_component_id: "pc1",
+        source_component_id: "sc1",
+        center: { x: 5, y: 10 },
+        rotation: 0,
+        width: 2,
+        height: 2,
+        layer: "top",
+      },
+      {
+        type: "source_port",
+        source_port_id: "sp1",
+        source_component_id: "sc1",
+        name: "1",
+      },
+      {
+        type: "pcb_port",
+        pcb_port_id: "pp1",
+        pcb_component_id: "pc1",
+        source_port_id: "sp1",
+        x: 5,
+        y: 10,
+        layers: ["top"],
+      },
+      {
+        type: "pcb_smtpad",
+        pcb_smtpad_id: "pad1",
+        pcb_component_id: "pc1",
+        pcb_port_id: "pp1",
+        shape: "rect",
+        x: 5,
+        y: 10,
+        width: 1,
+        height: 1,
+        layer: "top",
+      },
+      {
+        type: "pcb_courtyard_rect",
+        pcb_courtyard_rect_id: "cy1",
+        pcb_component_id: "pc1",
+        center: { x: 6, y: 11 },
+        width: 10,
+        height: 2,
+        ccw_rotation: ccwRotation,
+        layer: "top",
+      },
+    ] as any
+
+  const res90 = convertCircuitJsonToPackOutput(makeCircuit(90), {
+    source_group_id: "root",
+  })
+  const comp90 = res90.components.find((c) => c.componentId === "pc1")!
+  expect(comp90.courtyard).toBeDefined()
+  expect(comp90.courtyard!.offsetFromCenter.x).toBeCloseTo(1)
+  expect(comp90.courtyard!.offsetFromCenter.y).toBeCloseTo(1)
+  expect(comp90.courtyard!.width).toBeCloseTo(2)
+  expect(comp90.courtyard!.height).toBeCloseTo(10)
+
+  const res45 = convertCircuitJsonToPackOutput(makeCircuit(45), {
+    source_group_id: "root",
+  })
+  const comp45 = res45.components.find((c) => c.componentId === "pc1")!
+  const expectedExtent = (10 + 2) * Math.SQRT1_2
+  expect(comp45.courtyard!.offsetFromCenter.x).toBeCloseTo(1)
+  expect(comp45.courtyard!.offsetFromCenter.y).toBeCloseTo(1)
+  expect(comp45.courtyard!.width).toBeCloseTo(expectedExtent)
+  expect(comp45.courtyard!.height).toBeCloseTo(expectedExtent)
+})
+
+test("convertCircuitJsonToPackOutput ignores empty courtyard polygons and outlines", () => {
+  const circuitJson = [
+    {
+      type: "source_group",
+      source_group_id: "root",
+      name: "root",
+    },
+    {
+      type: "source_component",
+      source_component_id: "sc1",
+      source_group_id: "root",
+      name: "U1",
+      ftype: "simple_chip",
+    },
+    {
+      type: "pcb_component",
+      pcb_component_id: "pc1",
+      source_component_id: "sc1",
+      center: { x: 0, y: 0 },
+      rotation: 0,
+      width: 2,
+      height: 2,
+      layer: "top",
+    },
+    {
+      type: "source_port",
+      source_port_id: "sp1",
+      source_component_id: "sc1",
+      name: "1",
+    },
+    {
+      type: "pcb_port",
+      pcb_port_id: "pp1",
+      pcb_component_id: "pc1",
+      source_port_id: "sp1",
+      x: 0,
+      y: 0,
+      layers: ["top"],
+    },
+    {
+      type: "pcb_smtpad",
+      pcb_smtpad_id: "pad1",
+      pcb_component_id: "pc1",
+      pcb_port_id: "pp1",
+      shape: "rect",
+      x: 0,
+      y: 0,
+      width: 1,
+      height: 1,
+      layer: "top",
+    },
+    {
+      type: "pcb_courtyard_polygon",
+      pcb_courtyard_polygon_id: "cyp1",
+      pcb_component_id: "pc1",
+      points: [],
+      layer: "top",
+    },
+    {
+      type: "pcb_courtyard_outline",
+      pcb_courtyard_outline_id: "cyo1",
+      pcb_component_id: "pc1",
+      outline: [],
+      layer: "top",
+    },
+  ] as any
+
+  const result = convertCircuitJsonToPackOutput(circuitJson, {
+    source_group_id: "root",
+  })
+  const comp = result.components.find((c) => c.componentId === "pc1")!
+  expect(comp.courtyard).toBeUndefined()
+})

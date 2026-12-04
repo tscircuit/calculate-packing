@@ -1,5 +1,6 @@
 import { cju, getCircuitJsonTree } from "@tscircuit/circuit-json-util"
 import type { CircuitJson, PcbComponent } from "circuit-json"
+import { expandRotatedRectIntoBounds } from "../geometry/expandRotatedRectIntoBounds"
 import type {
   ComponentCourtyard,
   InputObstacle,
@@ -32,64 +33,70 @@ const extractCourtyardForComponent = (opts: {
   if (uniquePcbComponentIds.length !== 1) return undefined
 
   const idSet = new Set(pcbComponentIds)
-  let minX = Infinity
-  let minY = Infinity
-  let maxX = -Infinity
-  let maxY = -Infinity
+  const bounds = {
+    minX: Infinity,
+    minY: Infinity,
+    maxX: -Infinity,
+    maxY: -Infinity,
+  }
   let found = false
 
   for (const rect of db.pcb_courtyard_rect.list()) {
     if (!idSet.has(rect.pcb_component_id)) continue
-    minX = Math.min(minX, rect.center.x - rect.width / 2)
-    maxX = Math.max(maxX, rect.center.x + rect.width / 2)
-    minY = Math.min(minY, rect.center.y - rect.height / 2)
-    maxY = Math.max(maxY, rect.center.y + rect.height / 2)
+    expandRotatedRectIntoBounds({
+      bounds,
+      center: { x: 0, y: 0 },
+      width: rect.width,
+      height: rect.height,
+      angleRad: ((rect.ccw_rotation ?? 0) * Math.PI) / 180,
+      translate: rect.center,
+    })
     found = true
   }
 
   for (const polygon of db.pcb_courtyard_polygon.list()) {
     if (!idSet.has(polygon.pcb_component_id)) continue
     for (const pt of polygon.points) {
-      minX = Math.min(minX, pt.x)
-      maxX = Math.max(maxX, pt.x)
-      minY = Math.min(minY, pt.y)
-      maxY = Math.max(maxY, pt.y)
+      bounds.minX = Math.min(bounds.minX, pt.x)
+      bounds.maxX = Math.max(bounds.maxX, pt.x)
+      bounds.minY = Math.min(bounds.minY, pt.y)
+      bounds.maxY = Math.max(bounds.maxY, pt.y)
+      found = true
     }
-    found = true
   }
 
   for (const outline of db.pcb_courtyard_outline.list()) {
     if (!idSet.has(outline.pcb_component_id)) continue
     for (const pt of outline.outline) {
-      minX = Math.min(minX, pt.x)
-      maxX = Math.max(maxX, pt.x)
-      minY = Math.min(minY, pt.y)
-      maxY = Math.max(maxY, pt.y)
+      bounds.minX = Math.min(bounds.minX, pt.x)
+      bounds.maxX = Math.max(bounds.maxX, pt.x)
+      bounds.minY = Math.min(bounds.minY, pt.y)
+      bounds.maxY = Math.max(bounds.maxY, pt.y)
+      found = true
     }
-    found = true
   }
 
   for (const circle of db.pcb_courtyard_circle.list()) {
     if (!idSet.has(circle.pcb_component_id)) continue
-    minX = Math.min(minX, circle.center.x - circle.radius)
-    maxX = Math.max(maxX, circle.center.x + circle.radius)
-    minY = Math.min(minY, circle.center.y - circle.radius)
-    maxY = Math.max(maxY, circle.center.y + circle.radius)
+    bounds.minX = Math.min(bounds.minX, circle.center.x - circle.radius)
+    bounds.maxX = Math.max(bounds.maxX, circle.center.x + circle.radius)
+    bounds.minY = Math.min(bounds.minY, circle.center.y - circle.radius)
+    bounds.maxY = Math.max(bounds.maxY, circle.center.y + circle.radius)
     found = true
   }
 
   if (!found) return undefined
 
-  const courtyardCenterX = (minX + maxX) / 2
-  const courtyardCenterY = (minY + maxY) / 2
+  const courtyardCenterX = (bounds.minX + bounds.maxX) / 2
+  const courtyardCenterY = (bounds.minY + bounds.maxY) / 2
 
   return {
     offsetFromCenter: {
       x: courtyardCenterX - componentCenter.x,
       y: courtyardCenterY - componentCenter.y,
     },
-    width: maxX - minX,
-    height: maxY - minY,
+    width: bounds.maxX - bounds.minX,
+    height: bounds.maxY - bounds.minY,
   }
 }
 
