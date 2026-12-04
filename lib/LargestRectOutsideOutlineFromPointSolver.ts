@@ -105,7 +105,9 @@ export class LargestRectOutsideOutlineFromPointSolver extends BaseSolver {
   private scanlineIntervalsAtY(
     edges: Segment[],
     y0: number,
+    side: "above" | "below",
   ): [number, number][] {
+    const eps = 1e-9
     const xs: number[] = []
     for (const e of edges) {
       if (!this.isVertical(e)) continue
@@ -114,8 +116,13 @@ export class LargestRectOutsideOutlineFromPointSolver extends BaseSolver {
       const x = e[0].x
       const ymin = Math.min(y1, y2)
       const ymax = Math.max(y1, y2)
-      // half-open: include ymin <= y0 < ymax
-      if (ymin <= y0 && y0 < ymax) {
+      // Evaluate the polygon cross-section infinitesimally above or below y0
+      // so horizontal edges lying at y === y0 are handled symmetrically.
+      const crosses =
+        side === "above"
+          ? ymin <= y0 + eps && y0 + eps < ymax
+          : ymin < y0 - eps && y0 - eps <= ymax
+      if (crosses) {
         xs.push(x)
       }
     }
@@ -151,9 +158,10 @@ export class LargestRectOutsideOutlineFromPointSolver extends BaseSolver {
     bx1: number,
     bx2: number,
     mode: "outside" | "inside",
+    side: "above" | "below",
   ): [number, number][] {
     const inside = this.clipIntervals(
-      this.scanlineIntervalsAtY(edges, y0),
+      this.scanlineIntervalsAtY(edges, y0, side),
       bx1,
       bx2,
     )
@@ -174,37 +182,29 @@ export class LargestRectOutsideOutlineFromPointSolver extends BaseSolver {
     return outs
   }
 
-  private largestRectContainingPointRegion(
+  private largestRectForInterval(
     edges: Segment[],
     p: Point,
-    bounds: { x: number; y: number; w: number; h: number },
-    mode: "outside" | "inside",
+    interval: [number, number],
+    BY1: number,
+    BY2: number,
+    verticalMode: "both" | "above" | "below",
   ): Rect | null {
-    const BX1 = bounds.x
-    const BX2 = bounds.x + bounds.w
-    const BY1 = bounds.y // top
-    const BY2 = bounds.y + bounds.h // bottom
+    const eps = 1e-9
+    const [X_L, X_R] = interval
 
-    // 1) Horizontal visibility segment at y=p.y for the chosen region
-    const intervals = this.regionIntervalsAtY(edges, p.y, BX1, BX2, mode)
-    const interval = intervals.find(
-      ([xL, xR]) => xL - 1e-9 <= p.x && p.x <= xR + 1e-9,
-    )
-    if (!interval) return null
-    let [X_L, X_R] = interval
-
-    // 2) Build x-slabs using ONLY vertical edges strictly inside (X_L, X_R)
+    // Build x-slabs using ONLY vertical edges strictly inside (X_L, X_R)
     const xset = new Set<number>([X_L, X_R])
     for (const e of edges) {
       if (!this.isVertical(e)) continue
       const x = e[0].x
-      if (X_L < x && x < X_R) xset.add(x)
+      if (X_L + eps < x && x < X_R - eps) xset.add(x)
     }
     const xs = Array.from(xset).sort((a, b) => a - b)
     const m = xs.length - 1
     if (m <= 0) return null
 
-    // 3) For each slab, find top[i] and bot[i] via vertical shots at mid x
+    // For each slab, find top[i] and bot[i] via vertical shots at mid x
     const top: number[] = Array(m).fill(-Infinity)
     const bot: number[] = Array(m).fill(+Infinity)
 
@@ -217,21 +217,30 @@ export class LargestRectOutsideOutlineFromPointSolver extends BaseSolver {
       // Nudge xm if it sits exactly on a vertical edge to avoid corner ambiguity
       if (xset.has(xm)) xm += 1e-6
 
-      let minAbove = BY2 // bottom bound caps the upward ray in SVG coords
-      let maxBelow = BY1 // top bound caps the downward ray in SVG coords
+      let minAbove = verticalMode === "below" ? p.y : BY2
+      let maxBelow = verticalMode === "above" ? p.y : BY1
+      let blockedAtOriginY = false
 
       for (const e of edges) {
         if (!this.isHorizontal(e)) continue
         const y = e[0].y
         const x1 = Math.min(e[0].x, e[1].x)
         const x2 = Math.max(e[0].x, e[1].x)
-        if (x1 - 1e-9 <= xm && xm <= x2 + 1e-9) {
-          if (y > p.y) minAbove = Math.min(minAbove, y)
-          if (y < p.y) maxBelow = Math.max(maxBelow, y)
+        if (x1 - eps <= xm && xm <= x2 + eps) {
+          if (verticalMode === "both" && Math.abs(y - p.y) <= eps) {
+            blockedAtOriginY = true
+            break
+          }
+          if (verticalMode !== "below" && y > p.y + eps) {
+            minAbove = Math.min(minAbove, y)
+          }
+          if (verticalMode !== "above" && y < p.y - eps) {
+            maxBelow = Math.max(maxBelow, y)
+          }
         }
       }
 
-      if (!(maxBelow < minAbove)) {
+      if (blockedAtOriginY || !(maxBelow < minAbove)) {
         top[i] = -Infinity
         bot[i] = +Infinity
       } else {
@@ -240,24 +249,25 @@ export class LargestRectOutsideOutlineFromPointSolver extends BaseSolver {
       }
     }
 
-    // 4) Find the slab that contains p.x
-    let s0 = -1
+    // Find slab index range containing p.x (handles p.x on a slab boundary)
+    let s0Min = -1
+    let s0Max = -1
     for (let i = 0; i < m; i++) {
       const xi = xs[i]
       const xi1 = xs[i + 1]
       if (xi === undefined || xi1 === undefined) continue
-      if (xi - 1e-9 <= p.x && p.x <= xi1 + 1e-9) {
-        s0 = i
-        break
+      if (xi - eps <= p.x && p.x <= xi1 + eps) {
+        if (s0Min === -1) s0Min = i
+        s0Max = i
       }
     }
-    if (s0 === -1) return null
+    if (s0Min === -1) return null
 
-    // 5) Enumerate runs i..j including s0; keep min(top) and max(bot)
+    // Enumerate runs i..j containing p.x; keep min(top) and max(bot)
     let best: Rect | null = null
     let bestArea = -1
 
-    for (let i = 0; i <= s0; i++) {
+    for (let i = 0; i <= s0Max; i++) {
       let minTop = +Infinity
       let maxBot = -Infinity
       for (let j = i; j < m; j++) {
@@ -267,7 +277,7 @@ export class LargestRectOutsideOutlineFromPointSolver extends BaseSolver {
 
         minTop = Math.min(minTop, topJ)
         maxBot = Math.max(maxBot, botJ)
-        if (j < s0) continue
+        if (j < s0Min) continue
 
         const height = Math.max(0, minTop - maxBot)
         if (height <= 0) continue
@@ -284,6 +294,98 @@ export class LargestRectOutsideOutlineFromPointSolver extends BaseSolver {
         }
       }
     }
+    return best
+  }
+
+  private largestRectContainingPointRegion(
+    edges: Segment[],
+    p: Point,
+    bounds: { x: number; y: number; w: number; h: number },
+    mode: "outside" | "inside",
+  ): Rect | null {
+    const eps = 1e-9
+    const BX1 = bounds.x
+    const BX2 = bounds.x + bounds.w
+    const BY1 = bounds.y // top
+    const BY2 = bounds.y + bounds.h // bottom
+
+    if (
+      p.x < BX1 - eps ||
+      p.x > BX2 + eps ||
+      p.y < BY1 - eps ||
+      p.y > BY2 + eps
+    ) {
+      return null
+    }
+
+    const containsPx = ([xL, xR]: [number, number]) =>
+      xL - eps <= p.x && p.x <= xR + eps
+
+    const aboveIntervals =
+      p.y < BY2 - eps
+        ? this.regionIntervalsAtY(edges, p.y, BX1, BX2, mode, "above").filter(
+            containsPx,
+          )
+        : []
+    const belowIntervals =
+      p.y > BY1 + eps
+        ? this.regionIntervalsAtY(edges, p.y, BX1, BX2, mode, "below").filter(
+            containsPx,
+          )
+        : []
+
+    if (aboveIntervals.length === 0 && belowIntervals.length === 0) {
+      return null
+    }
+
+    let best: Rect | null = null
+    const consider = (candidate: Rect | null) => {
+      if (!candidate) return
+      if (!best || candidate.w * candidate.h > best.w * best.h) {
+        best = candidate
+      }
+    }
+
+    const hasHorizontalEdgeAtOriginY = edges.some(
+      (e) => this.isHorizontal(e) && Math.abs(e[0].y - p.y) <= eps,
+    )
+
+    // Fast path: when p.y does not coincide with any horizontal edge and both
+    // sides share the same single interval, "both" strictly dominates one-sided rects.
+    if (
+      !hasHorizontalEdgeAtOriginY &&
+      aboveIntervals.length === 1 &&
+      belowIntervals.length === 1 &&
+      this.almostEqual(aboveIntervals[0]![0], belowIntervals[0]![0]) &&
+      this.almostEqual(aboveIntervals[0]![1], belowIntervals[0]![1])
+    ) {
+      return this.largestRectForInterval(
+        edges,
+        p,
+        aboveIntervals[0]!,
+        BY1,
+        BY2,
+        "both",
+      )
+    }
+
+    for (const a of aboveIntervals) {
+      consider(this.largestRectForInterval(edges, p, a, BY1, BY2, "above"))
+      for (const b of belowIntervals) {
+        const xL = Math.max(a[0], b[0])
+        const xR = Math.min(a[1], b[1])
+        if (xR > xL + eps && xL - eps <= p.x && p.x <= xR + eps) {
+          consider(
+            this.largestRectForInterval(edges, p, [xL, xR], BY1, BY2, "both"),
+          )
+        }
+      }
+    }
+
+    for (const b of belowIntervals) {
+      consider(this.largestRectForInterval(edges, p, b, BY1, BY2, "below"))
+    }
+
     return best
   }
 
