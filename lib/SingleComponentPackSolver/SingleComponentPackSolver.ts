@@ -18,8 +18,13 @@ import type {
 import { isStrongConnection } from "../utils/isStrongConnection"
 import { checkOverlapWithPackedComponents } from "lib/PackSolver2/checkOverlapWithPackedComponents"
 import { getComponentCollisionBoxes } from "lib/PackSolver2/getComponentCollisionBoxes"
-import { computeDistanceBetweenBoxes, type Bounds } from "@tscircuit/math-utils"
+import {
+  computeDistanceBetweenBoxes,
+  getBoundFromCenteredRect,
+  type Bounds,
+} from "@tscircuit/math-utils"
 import { isPointInPolygon } from "lib/math/isPointInPolygon"
+import { combineBounds } from "lib/geometry/combineBounds"
 import { getComponentBounds } from "lib/geometry/getComponentBounds"
 
 type Phase = "outline" | "segment_candidate" | "evaluate"
@@ -34,7 +39,7 @@ interface QueuedOutlineSegment {
 interface CandidateResult {
   segment: Segment
   rotation: number
-  optimalPosition?: Point
+  optimalPosition: Point
   distance: number
   segmentIndex: number
   rotationIndex: number
@@ -78,12 +83,14 @@ export class SingleComponentPackSolver extends BaseSolver {
   bestCandidate?: CandidateResult
   outputPackedComponent?: PackedComponent
   bounds?: Bounds
+  private readonly preferCompactPlacement: boolean
   private networkTargetPointMappingsCache = new Map<
     number,
     NetworkTargetPointMappings
   >()
 
   constructor(params: {
+    preferCompactPlacement?: boolean
     componentToPack: InputComponent
     packedComponents: PackedComponent[]
     packPlacementStrategy: PackPlacementStrategy
@@ -94,6 +101,7 @@ export class SingleComponentPackSolver extends BaseSolver {
     weightedConnections?: PackInput["weightedConnections"]
   }) {
     super()
+    this.preferCompactPlacement = params.preferCompactPlacement ?? false
     this.componentToPack = params.componentToPack
     this.packedComponents = params.packedComponents
     this.packPlacementStrategy = params.packPlacementStrategy
@@ -449,18 +457,42 @@ export class SingleComponentPackSolver extends BaseSolver {
       return
     }
 
-    // Sort candidates by distance (ascending)
-    this.candidateResults.sort((a, b) => a.distance - b.distance)
-    this.bestCandidate = this.candidateResults[0]!
-
-    // Create the output packed component
-    if (this.bestCandidate.optimalPosition) {
-      this.outputPackedComponent = this.createPackedComponent(
-        this.bestCandidate.optimalPosition,
-        this.bestCandidate.rotation,
+    if (this.preferCompactPlacement && this.candidateResults.length > 1) {
+      const occupied = combineBounds([
+        ...this.packedComponents.map((component) =>
+          getComponentBounds(component),
+        ),
+        ...this.obstacles.map((obstacle) =>
+          getBoundFromCenteredRect({
+            center: obstacle.absoluteCenter,
+            width: obstacle.width,
+            height: obstacle.height,
+          }),
+        ),
+      ])
+      const ranked = this.candidateResults.map((candidate) => {
+        const { optimalPosition, rotation } = candidate
+        const component = this.createPackedComponent(optimalPosition, rotation)
+        const box = combineBounds([occupied, getComponentBounds(component)])
+        // Quantize the half-perimeter to ignore floating-point noise on outline edges.
+        const span = Math.round(
+          (box.maxX - box.minX + (box.maxY - box.minY)) * 1e6,
+        )
+        const radiusSquared = optimalPosition.x ** 2 + optimalPosition.y ** 2
+        return { candidate, span, radiusSquared }
+      })
+      ranked.sort(
+        (a, b) => a.span - b.span || a.radiusSquared - b.radiusSquared,
       )
+      this.candidateResults = ranked.map(({ candidate }) => candidate)
+    } else {
+      this.candidateResults.sort((a, b) => a.distance - b.distance)
     }
-
+    this.bestCandidate = this.candidateResults[0]!
+    this.outputPackedComponent = this.createPackedComponent(
+      this.bestCandidate.optimalPosition,
+      this.bestCandidate.rotation,
+    )
     this.solved = true
   }
 

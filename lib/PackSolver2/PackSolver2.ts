@@ -19,6 +19,7 @@ import { getPolygonCentroid } from "../math/getPolygonCentroid"
 export class PackSolver2 extends BaseSolver {
   declare activeSubSolver: SingleComponentPackSolver | null | undefined
 
+  private hasOnlyIsolatedNetworks = false
   packInput: PackInput
 
   override getSolverName(): string {
@@ -54,6 +55,18 @@ export class PackSolver2 extends BaseSolver {
           pad.size.x > 0 &&
           pad.size.y > 0,
       )
+    })
+
+    // A part with no *placed* neighbors can still have connections to later
+    // parts. Only replace the network objective when the whole group is isolated.
+    const seenNetworks = new Set<string>()
+    this.hasOnlyIsolatedNetworks = validComponents.every((component) => {
+      const networks = new Set(component.pads.map((pad) => pad.networkId))
+      for (const network of networks) {
+        if (seenNetworks.has(network)) return false
+        seenNetworks.add(network)
+      }
+      return true
     })
 
     const staticComponents = validComponents.filter(
@@ -164,6 +177,7 @@ export class PackSolver2 extends BaseSolver {
 
     // Attempt to place along obstacle outlines using the SingleComponentPackSolver
     const fallbackSolver = new SingleComponentPackSolver({
+      preferCompactPlacement: this.hasOnlyIsolatedNetworks,
       packedComponents: [],
       componentToPack: firstComponentToPack,
       packPlacementStrategy: this.packInput.packPlacementStrategy,
@@ -211,6 +225,7 @@ export class PackSolver2 extends BaseSolver {
         return
       }
       this.activeSubSolver = new SingleComponentPackSolver({
+        preferCompactPlacement: this.hasOnlyIsolatedNetworks,
         packedComponents: this.packedComponents,
         componentToPack: this.componentToPack,
         packPlacementStrategy: this.packInput.packPlacementStrategy,
