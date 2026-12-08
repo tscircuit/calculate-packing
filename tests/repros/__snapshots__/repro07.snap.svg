@@ -1,183 +1,44 @@
-<svg width="640" height="640" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100%" height="100%" fill="white" />
-  <g>
-    <polyline data-points="-34.29,26.67 32.29,26.67 34.29,24.67 34.29,13.89 36.83,11.35 36.83,-21.35 34.29,-23.89 34.29,-26.67 -34.29,-26.67 -34.29,26.67" data-type="line" data-label="" points="40.00000000000006,110 564.251968503937,110 580,125.74803149606299 580,210.62992125984252 600,230.62992125984255 600,488.1102362204724 580,508.1102362204724 580,530 40.00000000000006,530 40.00000000000006,110" fill="none" stroke="rgba(0, 0, 255, 0.5)" stroke-width="1" stroke-dasharray="4 2" />
-  </g>
-  <g>
-    <polyline data-points="-4.386388529234077,-21.48337224867186 -4.298888529234077,-19.30837224867186" data-type="line" data-label="" points="275.46150764382617,489.160411406865 276.15048402177894,472.03442715489655" fill="none" stroke="hsl(0, 100%, 50%, 0.5)" stroke-width="1" />
-  </g>
-  <g>
-    <polyline data-points="-2.5613885292340774,-21.48337224867186 -2.6488885292340765,-19.30837224867186" data-type="line" data-label="" points="289.8315863839836,489.160411406865 289.1426100060309,472.03442715489655" fill="none" stroke="hsl(0, 100%, 50%, 0.5)" stroke-width="1" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="23.15611147076592" data-y="-24.12337224867186" x="484.930011580834" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="20.59611147076592" data-y="-24.12337224867186" x="464.77253126587334" y="502.5462381785186" width="14.803149606299257" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="18.036111470765917" data-y="-24.12337224867186" x="444.61505095091275" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="15.476111470765922" data-y="-24.12337224867186" x="424.45757063595215" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="12.916111470765923" data-y="-24.12337224867186" x="404.3000903209915" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="10.35611147076592" data-y="-24.12337224867186" x="384.14261000603085" y="502.5462381785186" width="14.803149606299257" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="5.316111470765921" data-y="-24.12337224867186" x="344.45757063595215" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="2.7561114707659202" data-y="-24.12337224867186" x="324.3000903209915" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="0.19611147076591984" data-y="-24.12337224867186" x="304.14261000603085" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-2.363888529234079" data-y="-24.12337224867186" x="283.98512969107026" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-4.9238885292340795" data-y="-24.12337224867186" x="263.8276493761096" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-7.48388852923408" data-y="-24.12337224867186" x="243.67016906114898" y="502.5462381785186" width="14.803149606299229" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-9.703888529234078" data-y="-24.12337224867186" x="226.18985410051909" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-12.263888529234078" data-y="-24.12337224867186" x="206.03237378555843" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="23.15611147076592" data-y="23.856627751328137" x="484.930011580834" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="20.59611147076592" data-y="23.856627751328137" x="464.77253126587334" y="124.75096258796742" width="14.803149606299257" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="18.036111470765917" data-y="23.856627751328137" x="444.61505095091275" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="15.476111470765922" data-y="23.856627751328137" x="424.45757063595215" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="12.916111470765923" data-y="23.856627751328137" x="404.3000903209915" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="10.35611147076592" data-y="23.856627751328137" x="384.14261000603085" y="124.75096258796742" width="14.803149606299257" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="7.796111470765921" data-y="23.856627751328137" x="363.98512969107026" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="5.236111470765921" data-y="23.856627751328137" x="343.8276493761096" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="1.3661114707659214" data-y="23.856627751328137" x="313.3552084312277" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-1.193888529234079" data-y="23.856627751328137" x="293.1977281162671" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-3.7538885292340796" data-y="23.856627751328137" x="273.04024780130646" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-6.31388852923408" data-y="23.856627751328137" x="252.8827674863458" y="124.75096258796742" width="14.803149606299257" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-8.873888529234078" data-y="23.856627751328137" x="232.72528717138522" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-11.413888529234079" data-y="23.856627751328137" x="212.72528717138522" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-13.95388852923408" data-y="23.856627751328137" x="192.72528717138522" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-16.49388852923408" data-y="23.856627751328137" x="172.7252871713852" y="124.75096258796742" width="14.803149606299229" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-19.05388852923408" data-y="23.856627751328137" x="152.56780685642457" y="124.75096258796742" width="14.803149606299229" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-21.49388852923408" data-y="23.856627751328137" x="133.3552084312277" y="124.75096258796742" width="14.803149606299229" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-4.386388529234077" data-y="-21.48337224867186" x="271.42607457296003" y="483.648600383243" width="8.070866141732267" height="11.02362204724409" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-2.5613885292340774" data-y="-21.48337224867186" x="285.7961533131175" y="483.648600383243" width="8.070866141732324" height="11.02362204724409" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-3.4738885292340775" data-y="-21.48337224867186" x="271.42607457296003" y="483.648600383243" width="22.440944881889777" height="11.02362204724409" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-4.298888529234077" data-y="-19.30837224867186" x="273.0008777225663" y="468.2942696745815" width="6.299212598425186" height="7.480314960629926" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-2.6488885292340765" data-y="-19.30837224867186" x="285.9930037068183" y="468.2942696745815" width="6.299212598425186" height="7.480314960629926" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="" data-x="-3.4738885292340766" data-y="-19.30837224867186" x="273.0008777225663" y="468.2942696745815" width="19.291338582677156" height="7.480314960629926" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127" />
-  </g>
-  <g id="crosshair" style="display: none">
-    <line id="crosshair-h" y1="0" y2="640" stroke="#666" stroke-width="0.5" />
-    <line id="crosshair-v" x1="0" x2="640" stroke="#666" stroke-width="0.5" /><text id="coordinates" font-family="monospace" font-size="12" fill="#666"></text>
-  </g>
-  <script>
-    <![CDATA[
-    document.currentScript.parentElement.addEventListener('mousemove', (e) => {
-      const svg = e.currentTarget;
-      const rect = svg.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const crosshair = svg.getElementById('crosshair');
-      const h = svg.getElementById('crosshair-h');
-      const v = svg.getElementById('crosshair-v');
-      const coords = svg.getElementById('coordinates');
+<svg width="640" height="640" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="white"/><g><polyline data-points="-34.29,26.67 32.29,26.67 34.29,24.67 34.29,13.89 36.83,11.35 36.83,-21.35 34.29,-23.89 34.29,-26.67 -34.29,-26.67 -34.29,26.67" data-type="line" data-label="" points="40.00000000000006,110 564.251968503937,110 580,125.74803149606299 580,210.62992125984252 600,230.62992125984255 600,488.1102362204724 580,508.1102362204724 580,530 40.00000000000006,530 40.00000000000006,110" fill="none" stroke="rgba(0, 0, 255, 0.5)" stroke-width="1px" stroke-dasharray="4 2"/></g><g><polyline data-points="-0.08138852923407958,21.216627751328136 0.006111470765920446,19.041627751328136" data-type="line" data-label="" points="309.3591454391017,152.9399389659202 310.0481218170545,170.0659232178887" fill="none" stroke="hsl(0, 100%, 50%, 0.5)" stroke-width="1px"/></g><g><polyline data-points="1.7436114707659205,21.216627751328136 1.6561114707659204,19.041627751328136" data-type="line" data-label="" points="323.72922417925923,152.9399389659202 323.04024780130646,170.0659232178887" fill="none" stroke="hsl(0, 100%, 50%, 0.5)" stroke-width="1px"/></g><g><rect data-type="rect" data-label="" data-x="23.15611147076592" data-y="-24.12337224867186" x="484.930011580834" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="20.59611147076592" data-y="-24.12337224867186" x="464.77253126587334" y="502.5462381785186" width="14.803149606299257" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="18.036111470765917" data-y="-24.12337224867186" x="444.61505095091275" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="15.476111470765922" data-y="-24.12337224867186" x="424.45757063595215" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="12.916111470765923" data-y="-24.12337224867186" x="404.3000903209915" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="10.35611147076592" data-y="-24.12337224867186" x="384.14261000603085" y="502.5462381785186" width="14.803149606299257" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="5.316111470765921" data-y="-24.12337224867186" x="344.45757063595215" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="2.7561114707659202" data-y="-24.12337224867186" x="324.3000903209915" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="0.19611147076591984" data-y="-24.12337224867186" x="304.14261000603085" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-2.363888529234079" data-y="-24.12337224867186" x="283.98512969107026" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-4.9238885292340795" data-y="-24.12337224867186" x="263.8276493761096" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-7.48388852923408" data-y="-24.12337224867186" x="243.67016906114898" y="502.5462381785186" width="14.803149606299229" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-9.703888529234078" data-y="-24.12337224867186" x="226.18985410051909" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-12.263888529234078" data-y="-24.12337224867186" x="206.03237378555843" y="502.5462381785186" width="14.8031496062992" height="14.803149606299144" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="23.15611147076592" data-y="23.856627751328137" x="484.930011580834" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="20.59611147076592" data-y="23.856627751328137" x="464.77253126587334" y="124.75096258796742" width="14.803149606299257" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="18.036111470765917" data-y="23.856627751328137" x="444.61505095091275" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="15.476111470765922" data-y="23.856627751328137" x="424.45757063595215" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="12.916111470765923" data-y="23.856627751328137" x="404.3000903209915" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="10.35611147076592" data-y="23.856627751328137" x="384.14261000603085" y="124.75096258796742" width="14.803149606299257" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="7.796111470765921" data-y="23.856627751328137" x="363.98512969107026" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="5.236111470765921" data-y="23.856627751328137" x="343.8276493761096" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="1.3661114707659214" data-y="23.856627751328137" x="313.3552084312277" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-1.193888529234079" data-y="23.856627751328137" x="293.1977281162671" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-3.7538885292340796" data-y="23.856627751328137" x="273.04024780130646" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-6.31388852923408" data-y="23.856627751328137" x="252.8827674863458" y="124.75096258796742" width="14.803149606299257" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-8.873888529234078" data-y="23.856627751328137" x="232.72528717138522" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-11.413888529234079" data-y="23.856627751328137" x="212.72528717138522" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-13.95388852923408" data-y="23.856627751328137" x="192.72528717138522" y="124.75096258796742" width="14.8031496062992" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-16.49388852923408" data-y="23.856627751328137" x="172.7252871713852" y="124.75096258796742" width="14.803149606299229" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-19.05388852923408" data-y="23.856627751328137" x="152.56780685642457" y="124.75096258796742" width="14.803149606299229" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-21.49388852923408" data-y="23.856627751328137" x="133.3552084312277" y="124.75096258796742" width="14.803149606299229" height="14.803149606299229" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="-0.08138852923407958" data-y="21.216627751328136" x="305.3237123682356" y="147.42812794229815" width="8.070866141732267" height="11.02362204724409" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="1.7436114707659205" data-y="21.216627751328136" x="319.6937911083931" y="147.42812794229815" width="8.070866141732267" height="11.02362204724409" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="0.8311114707659204" data-y="21.216627751328136" x="305.3237123682356" y="147.42812794229815" width="22.440944881889777" height="11.02362204724409" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="0.006111470765920446" data-y="19.041627751328136" x="306.8985155178419" y="166.32576573757373" width="6.2992125984252425" height="7.480314960629954" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="1.6561114707659204" data-y="19.041627751328136" x="319.89064150209384" y="166.32576573757373" width="6.299212598425186" height="7.480314960629954" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g><rect data-type="rect" data-label="" data-x="0.8311114707659204" data-y="19.041627751328136" x="306.8985155178419" y="166.32576573757373" width="19.291338582677156" height="7.480314960629954" fill="rgba(255,0,0,0.5)" stroke="black" stroke-width="0.127"/></g><g id="crosshair" style="display: none"><line id="crosshair-h" y1="0" y2="640" stroke="#666" stroke-width="0.5"/><line id="crosshair-v" x1="0" x2="640" stroke="#666" stroke-width="0.5"/><text id="coordinates" font-family="monospace" font-size="12" fill="#666"></text></g><script><![CDATA[
+              document.currentScript.parentElement.addEventListener('mousemove', (e) => {
+                const svg = e.currentTarget;
+                const rect = svg.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const crosshair = svg.getElementById('crosshair');
+                const h = svg.getElementById('crosshair-h');
+                const v = svg.getElementById('crosshair-v');
+                const coords = svg.getElementById('coordinates');
+                
+                crosshair.style.display = 'block';
+                h.setAttribute('x1', '0');
+                h.setAttribute('x2', '640');
+                h.setAttribute('y1', y);
+                h.setAttribute('y2', y);
+                v.setAttribute('x1', x);
+                v.setAttribute('x2', x);
+                v.setAttribute('y1', '0');
+                v.setAttribute('y2', '640');
 
-      crosshair.style.display = 'block';
-      h.setAttribute('x1', '0');
-      h.setAttribute('x2', '640');
-      h.setAttribute('y1', y);
-      h.setAttribute('y2', y);
-      v.setAttribute('x1', x);
-      v.setAttribute('x2', x);
-      v.setAttribute('y1', '0');
-      v.setAttribute('y2', '640');
-
-      // Calculate real coordinates using inverse transformation
-      const matrix = {
-        "a": 7.874015748031495,
-        "c": 0,
-        "e": 310,
-        "b": 0,
-        "d": -7.874015748031495,
-        "f": 320
-      };
-      // Manually invert and apply the affine transform
-      // Since we only use translate and scale, we can directly compute:
-      // x' = (x - tx) / sx
-      // y' = (y - ty) / sy
-      const sx = matrix.a;
-      const sy = matrix.d;
-      const tx = matrix.e;
-      const ty = matrix.f;
-      const realPoint = {
-        x: (x - tx) / sx,
-        y: (y - ty) / sy // Flip y back since we used negative scale
-      }
-
-      coords.textContent = `(${realPoint.x.toFixed(2)}, ${realPoint.y.toFixed(2)})`;
-      coords.setAttribute('x', (x + 5).toString());
-      coords.setAttribute('y', (y - 5).toString());
-    });
-    document.currentScript.parentElement.addEventListener('mouseleave', () => {
-      document.currentScript.parentElement.getElementById('crosshair').style.display = 'none';
-    });
-    ]]>
-  </script>
-</svg>
+                // Calculate real coordinates using inverse transformation
+                const matrix = {"a":7.874015748031495,"c":0,"e":310,"b":0,"d":-7.874015748031495,"f":320};
+                // Manually invert and apply the affine transform
+                // Since we only use translate and scale, we can directly compute:
+                // x' = (x - tx) / sx
+                // y' = (y - ty) / sy
+                const sx = matrix.a;
+                const sy = matrix.d;
+                const tx = matrix.e; 
+                const ty = matrix.f;
+                const realPoint = {
+                  x: (x - tx) / sx,
+                  y: (y - ty) / sy // Flip y back since we used negative scale
+                }
+                
+                coords.textContent = `(${realPoint.x.toFixed(2)}, ${realPoint.y.toFixed(2)})`;
+                coords.setAttribute('x', (x + 5).toString());
+                coords.setAttribute('y', (y - 5).toString());
+              });
+              document.currentScript.parentElement.addEventListener('mouseleave', () => {
+                document.currentScript.parentElement.getElementById('crosshair').style.display = 'none';
+              });
+            ]]></script></svg>

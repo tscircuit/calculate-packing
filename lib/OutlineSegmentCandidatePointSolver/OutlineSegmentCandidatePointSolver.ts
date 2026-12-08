@@ -24,6 +24,8 @@ import { getInputComponentBounds } from "lib/geometry/getInputComponentBounds"
 import { expandSegment } from "lib/math/expandSegment"
 import { isPointInPolygon } from "lib/math/isPointInPolygon"
 
+const EPS = 1e-9
+
 export interface NetworkTargetPointMappings {
   offsetPadPoints: OffsetPadPoint[]
   targetPointMap: Map<string, Point[]>
@@ -208,14 +210,12 @@ export class OutlineSegmentCandidatePointSolver extends BaseSolver {
     this.largestRectBounds = largestRectBounds
 
     // The viable bounds is the largest rect bounds minus padding for the
-    // component
+    // component along the axes the segment runs along. Outline corners carry
+    // float noise (the same corner can be 5.31 or 5.3100000000000005), so the
+    // ends of the segment are compared with a tolerance
     const segmentNormAbs = {
-      x: Math.abs(
-        Math.sign(this.outlineSegment[1].x - this.outlineSegment[0].x),
-      ),
-      y: Math.abs(
-        Math.sign(this.outlineSegment[1].y - this.outlineSegment[0].y),
-      ),
+      x: Math.abs(p2.x - p1.x) > EPS ? 1 : 0,
+      y: Math.abs(p2.y - p1.y) > EPS ? 1 : 0,
     }
     let viableBounds = {
       minX: largestRectBounds.minX - componentBounds.minX * segmentNormAbs.x,

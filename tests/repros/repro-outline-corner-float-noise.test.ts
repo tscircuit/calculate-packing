@@ -8,7 +8,7 @@ import type { InputComponent, PackedComponent } from "../../lib/types"
 // operations, so the same corner can come back as 5.31 or as
 // 5.3100000000000005. Here the right edge of the outline around U1 has one end
 // of each: it is vertical except for noise in the last digit.
-test("repro: float noise in an outline corner pushes the candidate away from the outline", () => {
+test("repro: float noise in an outline corner does not push the candidate away from the outline", () => {
   const packedComponents: PackedComponent[] = [
     {
       componentId: "U1",
@@ -73,10 +73,8 @@ test("repro: float noise in an outline corner pushes the candidate away from the
 
   expect(solver.solved).toBe(true)
 
-  // D1 should sit against the outline: 5.31 + half its width = 6.81.
-  // BUG: the segment is not treated as vertical, so D1 is moved out by half
-  // its width twice and ends up 1.5 further away than it has to be
-  expect(solver.optimalPosition!.x).toBeCloseTo(8.31)
+  // D1 sits against the outline: 5.31 + half its width = 6.81
+  expect(solver.optimalPosition!.x).toBeCloseTo(6.81)
   expect(solver.optimalPosition!.y).toBeCloseTo(0)
 
   expect(
