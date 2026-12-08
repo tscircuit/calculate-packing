@@ -1,192 +1,47 @@
-<svg width="640" height="640" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100%" height="100%" fill="white" />
-  <g>
-    <polyline data-points="-5.217499999999999,-26.63 -5.13,-28.805" data-type="line" data-label="" points="266.1021951669434,572.6249769415238 267.0060874377421,595.0931562442354" fill="none" stroke="hsl(266.6666666666667, 100%, 50%)" stroke-width="1" />
-  </g>
-  <g>
-    <polyline data-points="-3.3924999999999996,-26.63 -3.4799999999999995,-28.805" data-type="line" data-label="" points="284.95480538646007,572.6249769415238 284.05091311566133,595.0931562442354" fill="none" stroke="hsl(275, 100%, 50%)" stroke-width="1" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_component_0
-ccwRotationOffset: 0.0°" data-x="0" data-y="0" x="79.66795794133921" y="40" width="480.66408411732164" height="515.0636413945766" fill="rgba(0,0,0,0.25)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_0 unnamed0" data-x="22.325000000000003" data-y="-23.99" x="540.9112709832134" y="535.6428703191293" width="19.42077107544742" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_1 unnamed1" data-x="19.765" data-y="-23.99" x="514.4659656889872" y="535.6428703191293" width="19.42077107544742" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_2 unnamed2" data-x="17.205" data-y="-23.99" x="488.0206603947611" y="535.6428703191293" width="19.420771075447362" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_3 unnamed3" data-x="14.645000000000001" data-y="-23.99" x="461.575355100535" y="535.6428703191293" width="19.420771075447362" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_4 unnamed4" data-x="12.085000000000003" data-y="-23.99" x="435.1300498063088" y="535.6428703191293" width="19.420771075447362" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_5 unnamed5" data-x="9.525" data-y="-23.99" x="408.68474451208266" y="535.6428703191293" width="19.420771075447306" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_6 unnamed6" data-x="4.485000000000001" data-y="-23.99" x="356.6205497140749" y="535.6428703191293" width="19.420771075447306" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_7 unnamed7" data-x="1.9250000000000007" data-y="-23.99" x="330.17524441984875" y="535.6428703191293" width="19.420771075447306" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_8 unnamed8" data-x="-0.6349999999999998" data-y="-23.99" x="303.7299391256226" y="535.6428703191293" width="19.420771075447306" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_9 unnamed9" data-x="-3.1949999999999985" data-y="-23.99" x="277.28463383139643" y="535.6428703191293" width="19.420771075447362" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_10 unnamed10" data-x="-5.754999999999999" data-y="-23.99" x="250.83932853717027" y="535.6428703191293" width="19.420771075447306" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_11 unnamed11" data-x="-8.315" data-y="-23.99" x="224.39402324294412" y="535.6428703191293" width="19.420771075447306" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_12 unnamed12" data-x="-10.534999999999998" data-y="-23.99" x="201.46098505810738" y="535.6428703191293" width="19.420771075447306" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_13 unnamed13" data-x="-13.094999999999999" data-y="-23.99" x="175.01567976388122" y="535.6428703191293" width="19.420771075447306" height="19.420771075447306" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_14 unnamed14" data-x="22.325000000000003" data-y="23.99" x="540.9112709832134" y="40" width="19.42077107544742" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_15 unnamed15" data-x="19.765" data-y="23.99" x="514.4659656889872" y="40" width="19.42077107544742" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_16 unnamed16" data-x="17.205" data-y="23.99" x="488.0206603947611" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_17 unnamed17" data-x="14.645000000000001" data-y="23.99" x="461.575355100535" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_18 unnamed18" data-x="12.085000000000003" data-y="23.99" x="435.1300498063088" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_19 unnamed19" data-x="9.525" data-y="23.99" x="408.68474451208266" y="40" width="19.420771075447306" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_20 unnamed20" data-x="6.965000000000002" data-y="23.99" x="382.2394392178565" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_21 unnamed21" data-x="4.405000000000001" data-y="23.99" x="355.79413392363034" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_22 unnamed22" data-x="0.5350000000000019" data-y="23.99" x="315.8162700608744" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_23 unnamed23" data-x="-2.0249999999999986" data-y="23.99" x="289.3709647666482" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_24 unnamed24" data-x="-4.584999999999999" data-y="23.99" x="262.92565947242207" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_25 unnamed25" data-x="-7.145" data-y="23.99" x="236.4803541781959" y="40" width="19.420771075447306" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_26 unnamed26" data-x="-9.704999999999998" data-y="23.99" x="210.03504888396975" y="40" width="19.420771075447334" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_27 unnamed27" data-x="-12.245" data-y="23.99" x="183.79634753735473" y="40" width="19.420771075447334" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_28 unnamed28" data-x="-14.785" data-y="23.99" x="157.55764619073972" y="40" width="19.420771075447306" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_29 unnamed29" data-x="-17.325" data-y="23.99" x="131.31894484412467" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_30 unnamed30" data-x="-19.884999999999998" data-y="23.99" x="104.87363954989854" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_plated_hole_31 unnamed31" data-x="-22.325" data-y="23.99" x="79.66795794133921" y="40" width="19.420771075447362" height="19.420771075447334" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_component_1
-ccwRotationOffset: 0.0°" data-x="-4.305" data-y="-26.63" x="260.8079690094079" y="565.3938387751338" width="29.441062534587672" height="14.46227633277988" fill="rgba(0,0,0,0.25)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_smtpad_0 unnamedsubcircuit58_connectivity_net0" data-x="-5.217499999999999" data-y="-26.63" x="260.8079690094079" y="565.3938387751338" width="10.588452315070981" height="14.46227633277988" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_smtpad_1 unnamedsubcircuit58_connectivity_net1" data-x="-3.3924999999999996" data-y="-26.63" x="279.6605792289246" y="565.3938387751338" width="10.588452315070981" height="14.46227633277988" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_component_1-inner pcb_component_1-inner" data-x="-4.305" data-y="-26.63" x="260.8079690094079" y="565.3938387751338" width="29.441062534587672" height="14.46227633277988" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_component_2
-ccwRotationOffset: 0.0°" data-x="-4.305" data-y="-28.805" x="262.87400848551925" y="590.1863124884708" width="25.308983582364874" height="9.813687511529224" fill="rgba(0,0,0,0.25)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_smtpad_2 unnamedsubcircuit58_connectivity_net0" data-x="-5.13" data-y="-28.805" x="262.87400848551925" y="590.1863124884708" width="8.26415790444571" height="9.813687511529224" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_smtpad_3 unnamedsubcircuit58_connectivity_net1" data-x="-3.4799999999999995" data-y="-28.805" x="279.9188341634385" y="590.1863124884708" width="8.264157904445653" height="9.813687511529224" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g>
-    <rect data-type="rect" data-label="pcb_component_2-inner pcb_component_2-inner" data-x="-4.305" data-y="-28.805" x="262.87400848551925" y="590.1863124884708" width="25.308983582364874" height="9.813687511529224" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.09680357142857142" />
-  </g>
-  <g id="crosshair" style="display: none">
-    <line id="crosshair-h" y1="0" y2="640" stroke="#666" stroke-width="0.5" />
-    <line id="crosshair-v" x1="0" x2="640" stroke="#666" stroke-width="0.5" /><text id="coordinates" font-family="monospace" font-size="12" fill="#666"></text>
-  </g>
-  <script>
-    <![CDATA[
-    document.currentScript.parentElement.addEventListener('mousemove', (e) => {
-      const svg = e.currentTarget;
-      const rect = svg.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const crosshair = svg.getElementById('crosshair');
-      const h = svg.getElementById('crosshair-h');
-      const v = svg.getElementById('crosshair-v');
-      const coords = svg.getElementById('coordinates');
+<svg width="640" height="640" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="white"/><g><polyline data-points="3.496839168589403e-15,19.712499999999995 -2.8999999999999972,19.79999999999903" data-type="line" data-label="" points="320.00000000000006,98.60008022462901 287.42880064179707,97.61732851986648" fill="none" stroke="hsl(266.6666666666667, 100%, 50%)" stroke-width="1px"/></g><g><polyline data-points="3.608588189011599e-15,21.537499999999998 -2.8999999999999972,21.44999999999903" data-type="line" data-label="" points="320.00000000000006,78.1026875250702 287.42880064179707,79.08543922985444" fill="none" stroke="hsl(275, 100%, 50%)" stroke-width="1px"/></g><g><rect data-type="rect" data-label="pcb_component_0
+ccwRotationOffset: 0.0°" data-x="0" data-y="0" x="58.700361010830306" y="40" width="522.5992779783394" height="560" fill="rgba(0,0,0,0.25)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_0 unnamed0" data-x="22.325000000000003" data-y="-23.99" x="560.1845166466105" y="578.8848776574408" width="21.11512234255929" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_1 unnamed1" data-x="19.765" data-y="-23.99" x="531.4320096269555" y="578.8848776574408" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_2 unnamed2" data-x="17.205" data-y="-23.99" x="502.6795026073004" y="578.8848776574408" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_3 unnamed3" data-x="14.645000000000001" data-y="-23.99" x="473.9269955876455" y="578.8848776574408" width="21.11512234255912" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_4 unnamed4" data-x="12.085000000000003" data-y="-23.99" x="445.1744885679904" y="578.8848776574408" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_5 unnamed5" data-x="9.525" data-y="-23.99" x="416.42198154833534" y="578.8848776574408" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_6 unnamed6" data-x="4.485000000000001" data-y="-23.99" x="359.8154833533895" y="578.8848776574408" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_7 unnamed7" data-x="1.9250000000000007" data-y="-23.99" x="331.06297633373447" y="578.8848776574408" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_8 unnamed8" data-x="-0.6349999999999998" data-y="-23.99" x="302.3104693140794" y="578.8848776574408" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_9 unnamed9" data-x="-3.1949999999999985" data-y="-23.99" x="273.5579622944244" y="578.8848776574408" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_10 unnamed10" data-x="-5.754999999999999" data-y="-23.99" x="244.80545527476937" y="578.8848776574408" width="21.11512234255912" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_11 unnamed11" data-x="-8.315" data-y="-23.99" x="216.05294825511433" y="578.8848776574408" width="21.115122342559147" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_12 unnamed12" data-x="-10.534999999999998" data-y="-23.99" x="191.11913357400724" y="578.8848776574408" width="21.115122342559147" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_13 unnamed13" data-x="-13.094999999999999" data-y="-23.99" x="162.3666265543522" y="578.8848776574408" width="21.115122342559147" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_14 unnamed14" data-x="22.325000000000003" data-y="23.99" x="560.1845166466105" y="40" width="21.11512234255929" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_15 unnamed15" data-x="19.765" data-y="23.99" x="531.4320096269555" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_16 unnamed16" data-x="17.205" data-y="23.99" x="502.6795026073004" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_17 unnamed17" data-x="14.645000000000001" data-y="23.99" x="473.9269955876455" y="40" width="21.11512234255912" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_18 unnamed18" data-x="12.085000000000003" data-y="23.99" x="445.1744885679904" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_19 unnamed19" data-x="9.525" data-y="23.99" x="416.42198154833534" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_20 unnamed20" data-x="6.965000000000002" data-y="23.99" x="387.6694745286803" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_21 unnamed21" data-x="4.405000000000001" data-y="23.99" x="358.9169675090253" y="40" width="21.11512234255912" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_22 unnamed22" data-x="0.5350000000000019" data-y="23.99" x="315.4512635379062" y="40" width="21.11512234255912" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_23 unnamed23" data-x="-2.0249999999999986" data-y="23.99" x="286.6987565182511" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_24 unnamed24" data-x="-4.584999999999999" data-y="23.99" x="257.9462494985961" y="40" width="21.11512234255912" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_25 unnamed25" data-x="-7.145" data-y="23.99" x="229.19374247894103" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_26 unnamed26" data-x="-9.704999999999998" data-y="23.99" x="200.44123545928602" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_27 unnamed27" data-x="-12.245" data-y="23.99" x="171.91335740072202" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_28 unnamed28" data-x="-14.785" data-y="23.99" x="143.38547934215802" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_29 unnamed29" data-x="-17.325" data-y="23.99" x="114.85760128359405" y="40" width="21.115122342559175" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_30 unnamed30" data-x="-19.884999999999998" data-y="23.99" x="86.10509426393901" y="40" width="21.115122342559204" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_plated_hole_31 unnamed31" data-x="-22.325" data-y="23.99" x="58.700361010830306" y="40" width="21.115122342559204" height="21.115122342559175" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_component_1
+ccwRotationOffset: 90.0°" data-x="3.552713678800501e-15" data-y="20.624999999999996" x="312.1379863618131" y="72.34657039711192" width="15.724027276373874" height="32.00962695547537" fill="rgba(0,0,0,0.25)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_smtpad_0 unnamedsubcircuit58_connectivity_net0" data-x="3.496839168589403e-15" data-y="19.712499999999995" x="312.1379863618131" y="92.84396309667073" width="15.724027276373874" height="11.512234255916553" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_smtpad_1 unnamedsubcircuit58_connectivity_net1" data-x="3.608588189011599e-15" data-y="21.537499999999998" x="312.1379863618131" y="72.34657039711192" width="15.724027276373874" height="11.512234255916553" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_component_1-inner pcb_component_1-inner" data-x="3.552713678800501e-15" data-y="20.624999999999996" x="312.1379863618131" y="72.34657039711192" width="15.724027276373874" height="32.00962695547537" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_component_2
+ccwRotationOffset: 90.0°" data-x="-2.8999999999999972" data-y="20.62499999999903" x="282.0938628158845" y="74.59286000803331" width="10.669875651825123" height="27.517047733654266" fill="rgba(0,0,0,0.25)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_smtpad_2 unnamedsubcircuit58_connectivity_net0" data-x="-2.8999999999999972" data-y="19.79999999999903" x="282.0938628158845" y="93.12474929804537" width="10.669875651825123" height="8.985158443642177" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_smtpad_3 unnamedsubcircuit58_connectivity_net1" data-x="-2.8999999999999972" data-y="21.44999999999903" x="282.0938628158845" y="74.59286000803337" width="10.669875651825123" height="8.985158443642149" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g><rect data-type="rect" data-label="pcb_component_2-inner pcb_component_2-inner" data-x="-2.8999999999999972" data-y="20.62499999999903" x="282.0938628158845" y="74.59286000803331" width="10.669875651825123" height="27.517047733654266" fill="rgba(255,0,0,0.8)" stroke="black" stroke-width="0.08903571428571427"/></g><g id="crosshair" style="display: none"><line id="crosshair-h" y1="0" y2="640" stroke="#666" stroke-width="0.5"/><line id="crosshair-v" x1="0" x2="640" stroke="#666" stroke-width="0.5"/><text id="coordinates" font-family="monospace" font-size="12" fill="#666"></text></g><script><![CDATA[
+              document.currentScript.parentElement.addEventListener('mousemove', (e) => {
+                const svg = e.currentTarget;
+                const rect = svg.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const crosshair = svg.getElementById('crosshair');
+                const h = svg.getElementById('crosshair-h');
+                const v = svg.getElementById('crosshair-v');
+                const coords = svg.getElementById('coordinates');
+                
+                crosshair.style.display = 'block';
+                h.setAttribute('x1', '0');
+                h.setAttribute('x2', '640');
+                h.setAttribute('y1', y);
+                h.setAttribute('y2', y);
+                v.setAttribute('x1', x);
+                v.setAttribute('x2', x);
+                v.setAttribute('y1', '0');
+                v.setAttribute('y2', '640');
 
-      crosshair.style.display = 'block';
-      h.setAttribute('x1', '0');
-      h.setAttribute('x2', '640');
-      h.setAttribute('y1', y);
-      h.setAttribute('y2', y);
-      v.setAttribute('x1', x);
-      v.setAttribute('x2', x);
-      v.setAttribute('y1', '0');
-      v.setAttribute('y2', '640');
-
-      // Calculate real coordinates using inverse transformation
-      const matrix = {
-        "a": 10.330197380557093,
-        "c": 0,
-        "e": 320,
-        "b": 0,
-        "d": -10.330197380557093,
-        "f": 297.5318206972883
-      };
-      // Manually invert and apply the affine transform
-      // Since we only use translate and scale, we can directly compute:
-      // x' = (x - tx) / sx
-      // y' = (y - ty) / sy
-      const sx = matrix.a;
-      const sy = matrix.d;
-      const tx = matrix.e;
-      const ty = matrix.f;
-      const realPoint = {
-        x: (x - tx) / sx,
-        y: (y - ty) / sy // Flip y back since we used negative scale
-      }
-
-      coords.textContent = `(${realPoint.x.toFixed(2)}, ${realPoint.y.toFixed(2)})`;
-      coords.setAttribute('x', (x + 5).toString());
-      coords.setAttribute('y', (y - 5).toString());
-    });
-    document.currentScript.parentElement.addEventListener('mouseleave', () => {
-      document.currentScript.parentElement.getElementById('crosshair').style.display = 'none';
-    });
-    ]]>
-  </script>
-</svg>
+                // Calculate real coordinates using inverse transformation
+                const matrix = {"a":11.231448054552748,"c":0,"e":320,"b":0,"d":-11.231448054552748,"f":320};
+                // Manually invert and apply the affine transform
+                // Since we only use translate and scale, we can directly compute:
+                // x' = (x - tx) / sx
+                // y' = (y - ty) / sy
+                const sx = matrix.a;
+                const sy = matrix.d;
+                const tx = matrix.e; 
+                const ty = matrix.f;
+                const realPoint = {
+                  x: (x - tx) / sx,
+                  y: (y - ty) / sy // Flip y back since we used negative scale
+                }
+                
+                coords.textContent = `(${realPoint.x.toFixed(2)}, ${realPoint.y.toFixed(2)})`;
+                coords.setAttribute('x', (x + 5).toString());
+                coords.setAttribute('y', (y - 5).toString());
+              });
+              document.currentScript.parentElement.addEventListener('mouseleave', () => {
+                document.currentScript.parentElement.getElementById('crosshair').style.display = 'none';
+              });
+            ]]></script></svg>
