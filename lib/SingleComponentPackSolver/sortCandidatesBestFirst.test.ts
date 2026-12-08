@@ -6,8 +6,8 @@ const candidate = (
   distance: number,
   x: number,
   y: number,
-  rotation = 0,
-) => ({ id, distance, rotation, optimalPosition: { x, y } })
+  rotationIndex = 0,
+) => ({ id, distance, rotationIndex, optimalPosition: { x, y } })
 
 const getOrder = (
   candidates: ReturnType<typeof candidate>[],
@@ -18,28 +18,28 @@ test("sortCandidatesBestFirst puts the lowest distance first", () => {
   expect(
     getOrder([
       candidate("far", 3, 0, 0),
-      candidate("near", 1, 9, 9),
+      candidate("near", 1, 9, 9, 1),
       candidate("middle", 2, 0, 0),
     ]),
   ).toEqual(["near", "middle", "far"])
 })
 
-test("sortCandidatesBestFirst settles a tie by closeness to the packed center, then x, y and rotation", () => {
+test("sortCandidatesBestFirst settles a tie by rotation, then closeness to the packed center, then x and y", () => {
   expect(
     getOrder(
       [
         candidate("right", 0, 6, 0),
         candidate("above", 0, 2, 2),
-        candidate("below-rotated", 0, 2, -2, 90),
+        candidate("center-rotated", 0, 2, 0, 1),
         candidate("left", 0, -2, 0),
-        candidate("below", 0, 2, -2, 0),
+        candidate("below", 0, 2, -2),
       ],
       { x: 2, y: 0 },
     ),
-  ).toEqual(["below", "below-rotated", "above", "left", "right"])
+  ).toEqual(["below", "above", "left", "right", "center-rotated"])
 })
 
-test("sortCandidatesBestFirst treats distances within the tolerance as a tie", () => {
+test("sortCandidatesBestFirst treats distances that differ by float noise as a tie", () => {
   // "noisy" is lower only by float noise, so the tie-break decides
   expect(
     getOrder([
@@ -49,7 +49,10 @@ test("sortCandidatesBestFirst treats distances within the tolerance as a tie", (
   ).toBe("close")
   // a real difference is not a tie
   expect(
-    getOrder([candidate("lower", 0.99, 5, 0), candidate("close", 1, 1, 0)])[0],
+    getOrder([
+      candidate("lower", 1 - 1e-6, 5, 0),
+      candidate("close", 1, 1, 0),
+    ])[0],
   ).toBe("lower")
 })
 
@@ -59,7 +62,7 @@ test("sortCandidatesBestFirst gives the same order for any input order", () => {
     candidate("b", 0, 6, 0),
     candidate("c", 0, 2, 2),
     candidate("d", 0, -2, 0),
-    candidate("e", 1e-9, 2, -2, 180),
+    candidate("e", 1e-12, 2, -2, 1),
     candidate("f", 4, 0, 0),
   ]
   const expected = getOrder(candidates, { x: 2, y: 0 })

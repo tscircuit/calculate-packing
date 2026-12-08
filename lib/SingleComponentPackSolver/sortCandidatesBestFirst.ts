@@ -1,11 +1,14 @@
 import type { Point } from "@tscircuit/math-utils"
 
-/** Candidates whose values differ by no more than this are tied */
-const TIE_TOLERANCE = 1e-6
+/**
+ * Values that differ by no more than this are tied. Distances in a real tie
+ * differ by float noise only, which is many orders of magnitude smaller
+ */
+const TIE_TOLERANCE = 1e-9
 
 interface Candidate {
   distance: number
-  rotation: number
+  rotationIndex: number
   optimalPosition: Point
 }
 
@@ -20,11 +23,12 @@ export interface SortCandidatesBestFirstParams<T extends Candidate> {
  * never depends on the order the candidates were generated in.
  *
  * The lowest distance wins. Candidates within TIE_TOLERANCE of the lowest
- * distance are tied, and a tie goes to the candidate that is
- * 1. closest to the center of the already packed components, then
- * 2. lowest x, then
- * 3. lowest y, then
- * 4. lowest rotation
+ * distance are tied, and a tie goes to the candidate that
+ * 1. uses the earliest of the component's available rotations (a tie is no
+ *    reason to rotate a component), then
+ * 2. is closest to the center of the already packed components, then
+ * 3. has the lowest x, then
+ * 4. has the lowest y
  *
  * Each of these is compared with the same tolerance.
  */
@@ -37,13 +41,13 @@ export function sortCandidatesBestFirst<T extends Candidate>({
       candidate,
       keys: [
         candidate.distance,
+        candidate.rotationIndex,
         Math.hypot(
           candidate.optimalPosition.x - packedCenter.x,
           candidate.optimalPosition.y - packedCenter.y,
         ),
         candidate.optimalPosition.x,
         candidate.optimalPosition.y,
-        candidate.rotation,
       ],
     }))
     .sort((a, b) => {
