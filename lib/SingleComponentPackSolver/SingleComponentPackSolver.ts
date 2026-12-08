@@ -21,6 +21,7 @@ import { getComponentCollisionBoxes } from "lib/PackSolver2/getComponentCollisio
 import { computeDistanceBetweenBoxes, type Bounds } from "@tscircuit/math-utils"
 import { isPointInPolygon } from "lib/math/isPointInPolygon"
 import { getComponentBounds } from "lib/geometry/getComponentBounds"
+import { sortCandidatesBestFirst } from "./sortCandidatesBestFirst"
 
 type Phase = "outline" | "segment_candidate" | "evaluate"
 
@@ -34,7 +35,7 @@ interface QueuedOutlineSegment {
 interface CandidateResult {
   segment: Segment
   rotation: number
-  optimalPosition?: Point
+  optimalPosition: Point
   distance: number
   segmentIndex: number
   rotationIndex: number
@@ -449,8 +450,12 @@ export class SingleComponentPackSolver extends BaseSolver {
       return
     }
 
-    // Sort candidates by distance (ascending)
-    this.candidateResults.sort((a, b) => a.distance - b.distance)
+    // Sort candidates by distance (ascending). Ties are settled by geometry,
+    // never by the order the outline segments were listed in
+    this.candidateResults = sortCandidatesBestFirst({
+      candidates: this.candidateResults,
+      packedCenter: this.getPackedComponentsCenter(),
+    })
     this.bestCandidate = this.candidateResults[0]!
 
     // Create the output packed component
@@ -462,6 +467,16 @@ export class SingleComponentPackSolver extends BaseSolver {
     }
 
     this.solved = true
+  }
+
+  /** Average center of the already packed components, the origin if none */
+  private getPackedComponentsCenter(): Point {
+    const center = { x: 0, y: 0 }
+    for (const packedComponent of this.packedComponents) {
+      center.x += packedComponent.center.x / this.packedComponents.length
+      center.y += packedComponent.center.y / this.packedComponents.length
+    }
+    return center
   }
 
   private calculateDistance(position: Point, rotation: number): number {

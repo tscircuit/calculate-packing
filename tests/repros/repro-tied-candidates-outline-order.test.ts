@@ -36,8 +36,9 @@ const getPackedPart = (componentId: string, x: number): PackedComponent => {
 //
 // The outline around the row is one closed loop of four segments. A closed
 // loop has no first corner: the polygon library may list it from any corner.
-// This test lists the same loop from each of its corners in turn.
-test("repro-tied-candidates-outline-order - a tie is decided by the corner the outline list starts at", () => {
+// This test lists the same loop from each of its corners in turn. The tie
+// must be settled the same way every time.
+test("repro-tied-candidates-outline-order - a tie is settled the same way whichever corner the outline list starts at", () => {
   const packedComponents = [
     getPackedPart("U1", 0),
     getPackedPart("U2", 2),
@@ -70,14 +71,13 @@ test("repro-tied-candidates-outline-order - a tie is decided by the corner the o
     expect(solver.candidateResults.map((c) => c.distance)).toEqual([0, 0, 0, 0])
   }
 
-  // BUG: the same parts and the same outline give four different placements.
-  // U4 lands below, right of, above or left of the row, whichever side of the
-  // outline happens to be listed first.
+  // The tie goes to the candidate closest to the center of the packed parts.
+  // Below and above the row are equally close, so the lower y wins.
   expect(solvers.map((solver) => solver.getResult()!.center)).toEqual([
     { x: 2, y: -2 },
-    { x: 6, y: 0 },
-    { x: 2, y: 2 },
-    { x: -2, y: 0 },
+    { x: 2, y: -2 },
+    { x: 2, y: -2 },
+    { x: 2, y: -2 },
   ])
 
   expect(
