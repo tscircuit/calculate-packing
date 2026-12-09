@@ -22,6 +22,47 @@ const getRotatedRectBounds = (
 export const getObstacleFromElement = (
   element: AnyCircuitElement,
 ): InputObstacle | undefined => {
+  if (element.type === "pcb_plated_hole" && element.shape === "circle") {
+    const { outer_diameter, x, y } = element
+    return {
+      obstacleId: element.pcb_plated_hole_id,
+      absoluteCenter: { x, y },
+      width: outer_diameter,
+      height: outer_diameter,
+    }
+  }
+
+  if (
+    element.type === "pcb_plated_hole" &&
+    (element.shape === "oval" || element.shape === "pill")
+  ) {
+    const { outer_width, outer_height, ccw_rotation, x, y } = element
+    const bounds = getRotatedRectBounds(
+      outer_width,
+      outer_height,
+      ccw_rotation ?? 0,
+    )
+    return {
+      obstacleId: element.pcb_plated_hole_id,
+      absoluteCenter: { x, y },
+      width: bounds.width,
+      height: bounds.height,
+    }
+  }
+
+  if (
+    element.type === "pcb_plated_hole" &&
+    element.shape === "pill_hole_with_rect_pad"
+  ) {
+    const { rect_pad_height, rect_pad_width, x, y } = element
+    return {
+      obstacleId: element.pcb_plated_hole_id,
+      absoluteCenter: { x, y },
+      width: rect_pad_width,
+      height: rect_pad_height,
+    }
+  }
+
   if (
     element.type === "pcb_plated_hole" &&
     element.shape === "circular_hole_with_rect_pad"
