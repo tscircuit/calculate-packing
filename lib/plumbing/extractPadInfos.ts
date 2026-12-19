@@ -23,9 +23,9 @@ const getPolygonBoundingBox = (points: Array<{ x: number; y: number }>) => {
 const getRotatedBoundingBoxSize = (opts: {
   width: number
   height: number
-  ccwRotationDegrees: number
+  ccwRotationDegrees?: number
 }) => {
-  const { width, height, ccwRotationDegrees } = opts
+  const { width, height, ccwRotationDegrees = 0 } = opts
   const angleRad = (ccwRotationDegrees * Math.PI) / 180
   const snapTrigMagnitude = (value: number) => {
     const absoluteValue = Math.abs(value)
@@ -128,11 +128,16 @@ export const extractPadInfos = (
         break
       }
       case "circular_hole_with_rect_pad": {
+        const size = getRotatedBoundingBoxSize({
+          width: ph.rect_pad_width,
+          height: ph.rect_pad_height,
+          ccwRotationDegrees: ph.rect_ccw_rotation ?? 0,
+        })
         pushPad({
           padId: ph.pcb_plated_hole_id,
           pcbPortId: ph.pcb_port_id,
-          sx: ph.rect_pad_width,
-          sy: ph.rect_pad_height,
+          sx: size.width,
+          sy: size.height,
           x: ph.x,
           y: ph.y,
         })
@@ -163,6 +168,38 @@ export const extractPadInfos = (
           x: ph.x,
           y: ph.y,
         })
+        break
+      }
+      case "hole_with_polygon_pad": {
+        if (ph.pad_outline && ph.pad_outline.length > 0) {
+          const angleRad = ((ph.ccw_rotation ?? 0) * Math.PI) / 180
+          const cos = Math.cos(angleRad)
+          const sin = Math.sin(angleRad)
+          const absPoints = ph.pad_outline.map((pt) => ({
+            x: ph.x + pt.x * cos - pt.y * sin,
+            y: ph.y + pt.x * sin + pt.y * cos,
+          }))
+          const { minX, maxX, minY, maxY } = getPolygonBoundingBox(absPoints)
+          pushPad({
+            padId: ph.pcb_plated_hole_id,
+            pcbPortId: ph.pcb_port_id,
+            sx: maxX - minX,
+            sy: maxY - minY,
+            x: (minX + maxX) / 2,
+            y: (minY + maxY) / 2,
+          })
+        } else {
+          const fallbackWidth = ph.hole_width ?? ph.hole_diameter ?? 0
+          const fallbackHeight = ph.hole_height ?? ph.hole_diameter ?? 0
+          pushPad({
+            padId: ph.pcb_plated_hole_id,
+            pcbPortId: ph.pcb_port_id,
+            sx: fallbackWidth,
+            sy: fallbackHeight,
+            x: ph.x + (ph.hole_offset_x ?? 0),
+            y: ph.y + (ph.hole_offset_y ?? 0),
+          })
+        }
         break
       }
       default: {
