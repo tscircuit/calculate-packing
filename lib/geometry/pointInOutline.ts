@@ -20,9 +20,13 @@ function isLeft(a: Point, b: Point, p: Point): number {
 }
 
 function pointOnSegment(p: Point, a: Point, b: Point, eps = EPS): boolean {
-  // collinear and within bounding box
+  // collinear and within bounding box (scale cross tolerance by segment length)
+  const segLen = Math.hypot(b.x - a.x, b.y - a.y)
+  if (segLen <= eps) {
+    return Math.hypot(p.x - a.x, p.y - a.y) <= eps
+  }
   const area2 = isLeft(a, b, p)
-  if (Math.abs(area2) > eps) return false
+  if (Math.abs(area2) > eps * segLen) return false
   const minx = Math.min(a.x, b.x) - eps
   const maxx = Math.max(a.x, b.x) + eps
   const miny = Math.min(a.y, b.y) - eps

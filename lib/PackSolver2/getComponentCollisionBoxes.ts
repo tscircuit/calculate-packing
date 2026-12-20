@@ -20,14 +20,19 @@ export function getComponentCollisionBoxes(
     const angleRad = (component.ccwRotationOffset * Math.PI) / 180
     const rotatedOffset = rotatePoint(courtyard.offsetFromCenter, angleRad)
 
-    // For 90/270 degree rotations, swap width and height
+    // For 90/270 degree rotations, swap width and height; for arbitrary
+    // rotations, compute the axis-aligned bounding box of the rotated rect
     const normalizedDeg = ((component.ccwRotationOffset % 360) + 360) % 360
-    const swapDims = normalizedDeg === 90 || normalizedDeg === 270
     let width = courtyard.width
     let height = courtyard.height
-    if (swapDims) {
+    if (normalizedDeg === 90 || normalizedDeg === 270) {
       width = courtyard.height
       height = courtyard.width
+    } else if (normalizedDeg !== 0 && normalizedDeg !== 180) {
+      const cos = Math.abs(Math.cos(angleRad))
+      const sin = Math.abs(Math.sin(angleRad))
+      width = courtyard.width * cos + courtyard.height * sin
+      height = courtyard.width * sin + courtyard.height * cos
     }
 
     return [

@@ -11,8 +11,14 @@ export const getElementOutsideTree = (
   const collectComponentIds = (node: any) => {
     if (!node) return
     if (node.nodeType === "component") {
-      const pcbId = node.otherChildElements?.[0]?.pcb_component_id
-      if (pcbId) componentIdsInTree.add(pcbId)
+      if (node.pcb_component_id) {
+        componentIdsInTree.add(node.pcb_component_id)
+      }
+      for (const el of node.otherChildElements ?? []) {
+        if (el?.pcb_component_id) {
+          componentIdsInTree.add(el.pcb_component_id)
+        }
+      }
     }
     for (const child of node.childNodes ?? []) collectComponentIds(child)
   }

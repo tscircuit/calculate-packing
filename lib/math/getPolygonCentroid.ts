@@ -14,6 +14,10 @@ import type { Point } from "@tscircuit/math-utils"
  * For non-convex polygons, the centroid may lie outside the polygon boundary.
  */
 export function getPolygonCentroid(points: Point[]): Point {
+  if (points.length === 0) {
+    return { x: 0, y: 0 }
+  }
+
   if (points.length < 3) {
     // For degenerate cases, return the average of points
     const sumX = points.reduce((sum, p) => sum + p.x, 0)

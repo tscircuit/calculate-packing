@@ -9,7 +9,17 @@ export const expandSegment = (
     x: p2.x - p1.x,
     y: p2.y - p1.y,
   }
-  const normalizedDirection = normalizeVector(direction)
+  const length = Math.hypot(direction.x, direction.y)
+  if (!Number.isFinite(length) || length === 0 || !Number.isFinite(amount)) {
+    return [
+      { x: p1.x, y: p1.y },
+      { x: p2.x, y: p2.y },
+    ]
+  }
+  const normalizedDirection = {
+    x: direction.x / length,
+    y: direction.y / length,
+  }
 
   const expandedSegment: [Point, Point] = [
     {
@@ -22,12 +32,4 @@ export const expandSegment = (
     },
   ]
   return expandedSegment
-}
-
-function normalizeVector(direction: { x: number; y: number }) {
-  const length = Math.hypot(direction.x, direction.y)
-  return {
-    x: direction.x / length,
-    y: direction.y / length,
-  }
 }
