@@ -1,5 +1,16 @@
 import type { cju } from "@tscircuit/circuit-json-util"
-import type { PcbComponent } from "circuit-json"
+import type {
+  PcbComponent,
+  PcbPlatedHole,
+  PcbSmtPad,
+  PcbVia,
+} from "circuit-json"
+
+export interface PadExtractionIndex {
+  viasByComponentId: Map<string, PcbVia[]>
+  platedHolesByComponentId: Map<string, PcbPlatedHole[]>
+  smtPadsByComponentId: Map<string, PcbSmtPad[]>
+}
 
 const getPolygonBoundingBox = (points: Array<{ x: number; y: number }>) => {
   if (!points || points.length === 0)
@@ -56,6 +67,7 @@ export const extractPadInfos = (
   pcbComponent: PcbComponent,
   db: ReturnType<typeof cju>,
   getNetworkId: (pcbPortId?: string) => string,
+  index?: PadExtractionIndex,
 ): PadInfo[] => {
   const out: PadInfo[] = []
 
@@ -82,9 +94,13 @@ export const extractPadInfos = (
       pcbPortId,
     })
 
-  for (const via of db.pcb_via.list({
-    pcb_component_id: pcbComponent.pcb_component_id,
-  })) {
+  const vias = index
+    ? (index.viasByComponentId.get(pcbComponent.pcb_component_id) ?? [])
+    : db.pcb_via.list({
+        pcb_component_id: pcbComponent.pcb_component_id,
+      })
+
+  for (const via of vias) {
     pushPad({
       padId: via.pcb_via_id,
       pcbPortId: (via as any).pcb_port_id,
@@ -95,9 +111,13 @@ export const extractPadInfos = (
     })
   }
 
-  for (const ph of db.pcb_plated_hole.list({
-    pcb_component_id: pcbComponent.pcb_component_id,
-  })) {
+  const platedHoles = index
+    ? (index.platedHolesByComponentId.get(pcbComponent.pcb_component_id) ?? [])
+    : db.pcb_plated_hole.list({
+        pcb_component_id: pcbComponent.pcb_component_id,
+      })
+
+  for (const ph of platedHoles) {
     switch (ph.shape) {
       case "circle": {
         pushPad({
@@ -172,9 +192,13 @@ export const extractPadInfos = (
     }
   }
 
-  for (const sp of db.pcb_smtpad.list({
-    pcb_component_id: pcbComponent.pcb_component_id,
-  })) {
+  const smtPads = index
+    ? (index.smtPadsByComponentId.get(pcbComponent.pcb_component_id) ?? [])
+    : db.pcb_smtpad.list({
+        pcb_component_id: pcbComponent.pcb_component_id,
+      })
+
+  for (const sp of smtPads) {
     switch (sp.shape) {
       case "rect": {
         pushPad({
