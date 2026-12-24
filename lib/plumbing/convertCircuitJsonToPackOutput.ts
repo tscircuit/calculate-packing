@@ -1,5 +1,20 @@
 import { cju, getCircuitJsonTree } from "@tscircuit/circuit-json-util"
-import type { CircuitJson, PcbComponent } from "circuit-json"
+import type {
+  CircuitJson,
+  PcbBoard,
+  PcbComponent,
+  PcbCourtyardCircle,
+  PcbCourtyardOutline,
+  PcbCourtyardPolygon,
+  PcbCourtyardRect,
+  PcbHole,
+  PcbPlatedHole,
+  PcbPort,
+  PcbSmtPad,
+  PcbVia,
+  SourcePort,
+  SourceTrace,
+} from "circuit-json"
 import type {
   ComponentCourtyard,
   InputObstacle,
@@ -8,38 +23,161 @@ import type {
   PackInput,
   PackOutput,
 } from "../types"
-import { extractPadInfos } from "./extractPadInfos"
+import { extractPadInfos, type PadExtractionIndex } from "./extractPadInfos"
 import { getElementOutsideTree } from "./getElementsOutsideTree"
 import { getObstacleFromElement } from "./getObstacleFromElement"
 
 type PcbComponentId = PcbComponent["pcb_component_id"]
 
+interface CircuitJsonPackIndex extends PadExtractionIndex {
+  pcbBoard?: PcbBoard
+  pcbComponentById: Map<string, PcbComponent>
+  pcbPortById: Map<string, PcbPort>
+  sourcePortById: Map<string, SourcePort>
+  allPlatedHoles: PcbPlatedHole[]
+  allHoles: PcbHole[]
+  courtyardRectsByComponentId: Map<string, PcbCourtyardRect[]>
+  courtyardPolygonsByComponentId: Map<string, PcbCourtyardPolygon[]>
+  courtyardOutlinesByComponentId: Map<string, PcbCourtyardOutline[]>
+  courtyardCirclesByComponentId: Map<string, PcbCourtyardCircle[]>
+  sourceTraces: SourceTrace[]
+}
+
+const pushToMapList = <T>(
+  map: Map<string, T[]>,
+  key: string | undefined,
+  value: T,
+) => {
+  if (!key) return
+  let list = map.get(key)
+  if (!list) {
+    list = []
+    map.set(key, list)
+  }
+  list.push(value)
+}
+
+const buildCircuitJsonPackIndex = (
+  circuitJson: CircuitJson,
+): CircuitJsonPackIndex => {
+  const index: CircuitJsonPackIndex = {
+    pcbComponentById: new Map(),
+    pcbPortById: new Map(),
+    sourcePortById: new Map(),
+    viasByComponentId: new Map(),
+    platedHolesByComponentId: new Map(),
+    smtPadsByComponentId: new Map(),
+    allPlatedHoles: [],
+    allHoles: [],
+    courtyardRectsByComponentId: new Map(),
+    courtyardPolygonsByComponentId: new Map(),
+    courtyardOutlinesByComponentId: new Map(),
+    courtyardCirclesByComponentId: new Map(),
+    sourceTraces: [],
+  }
+
+  for (const elm of circuitJson as any[]) {
+    switch (elm.type) {
+      case "pcb_board":
+        if (!index.pcbBoard) index.pcbBoard = elm
+        break
+      case "pcb_component":
+        if (
+          elm.pcb_component_id &&
+          !index.pcbComponentById.has(elm.pcb_component_id)
+        ) {
+          index.pcbComponentById.set(elm.pcb_component_id, elm)
+        }
+        break
+      case "pcb_port":
+        if (elm.pcb_port_id && !index.pcbPortById.has(elm.pcb_port_id)) {
+          index.pcbPortById.set(elm.pcb_port_id, elm)
+        }
+        break
+      case "source_port":
+        if (
+          elm.source_port_id &&
+          !index.sourcePortById.has(elm.source_port_id)
+        ) {
+          index.sourcePortById.set(elm.source_port_id, elm)
+        }
+        break
+      case "pcb_via":
+        pushToMapList(index.viasByComponentId, elm.pcb_component_id, elm)
+        break
+      case "pcb_plated_hole":
+        index.allPlatedHoles.push(elm)
+        pushToMapList(index.platedHolesByComponentId, elm.pcb_component_id, elm)
+        break
+      case "pcb_hole":
+        index.allHoles.push(elm)
+        break
+      case "pcb_smtpad":
+        pushToMapList(index.smtPadsByComponentId, elm.pcb_component_id, elm)
+        break
+      case "pcb_courtyard_rect":
+        pushToMapList(
+          index.courtyardRectsByComponentId,
+          elm.pcb_component_id,
+          elm,
+        )
+        break
+      case "pcb_courtyard_polygon":
+        pushToMapList(
+          index.courtyardPolygonsByComponentId,
+          elm.pcb_component_id,
+          elm,
+        )
+        break
+      case "pcb_courtyard_outline":
+        pushToMapList(
+          index.courtyardOutlinesByComponentId,
+          elm.pcb_component_id,
+          elm,
+        )
+        break
+      case "pcb_courtyard_circle":
+        pushToMapList(
+          index.courtyardCirclesByComponentId,
+          elm.pcb_component_id,
+          elm,
+        )
+        break
+      case "source_trace":
+        index.sourceTraces.push(elm)
+        break
+    }
+  }
+
+  return index
+}
+
 /**
- * Extract a bounding-box courtyard for a set of pcb_component_ids using the db.
+ * Extract a bounding-box courtyard for a set of pcb_component_ids using the index.
  * Supports pcb_courtyard_rect, pcb_courtyard_polygon, pcb_courtyard_outline,
  * and pcb_courtyard_circle.
  */
 const extractCourtyardForComponent = (opts: {
-  db: ReturnType<typeof cju>
+  index: CircuitJsonPackIndex
   pcbComponentIds: string[]
   componentCenter: { x: number; y: number }
 }): ComponentCourtyard | undefined => {
-  const { db, pcbComponentIds, componentCenter } = opts
+  const { index, pcbComponentIds, componentCenter } = opts
   const uniquePcbComponentIds = Array.from(new Set(pcbComponentIds))
 
   // Courtyard is footprint-level geometry. Do not synthesize one aggregate
   // courtyard from multiple pcb_components.
   if (uniquePcbComponentIds.length !== 1) return undefined
 
-  const idSet = new Set(pcbComponentIds)
+  const pcbComponentId = uniquePcbComponentIds[0]!
   let minX = Infinity
   let minY = Infinity
   let maxX = -Infinity
   let maxY = -Infinity
   let found = false
 
-  for (const rect of db.pcb_courtyard_rect.list()) {
-    if (!idSet.has(rect.pcb_component_id)) continue
+  for (const rect of index.courtyardRectsByComponentId.get(pcbComponentId) ??
+    []) {
     minX = Math.min(minX, rect.center.x - rect.width / 2)
     maxX = Math.max(maxX, rect.center.x + rect.width / 2)
     minY = Math.min(minY, rect.center.y - rect.height / 2)
@@ -47,8 +185,9 @@ const extractCourtyardForComponent = (opts: {
     found = true
   }
 
-  for (const polygon of db.pcb_courtyard_polygon.list()) {
-    if (!idSet.has(polygon.pcb_component_id)) continue
+  for (const polygon of index.courtyardPolygonsByComponentId.get(
+    pcbComponentId,
+  ) ?? []) {
     for (const pt of polygon.points) {
       minX = Math.min(minX, pt.x)
       maxX = Math.max(maxX, pt.x)
@@ -58,8 +197,9 @@ const extractCourtyardForComponent = (opts: {
     found = true
   }
 
-  for (const outline of db.pcb_courtyard_outline.list()) {
-    if (!idSet.has(outline.pcb_component_id)) continue
+  for (const outline of index.courtyardOutlinesByComponentId.get(
+    pcbComponentId,
+  ) ?? []) {
     for (const pt of outline.outline) {
       minX = Math.min(minX, pt.x)
       maxX = Math.max(maxX, pt.x)
@@ -69,8 +209,9 @@ const extractCourtyardForComponent = (opts: {
     found = true
   }
 
-  for (const circle of db.pcb_courtyard_circle.list()) {
-    if (!idSet.has(circle.pcb_component_id)) continue
+  for (const circle of index.courtyardCirclesByComponentId.get(
+    pcbComponentId,
+  ) ?? []) {
     minX = Math.min(minX, circle.center.x - circle.radius)
     maxX = Math.max(maxX, circle.center.x + circle.radius)
     minY = Math.min(minY, circle.center.y - circle.radius)
@@ -98,6 +239,7 @@ const buildPackedComponent = (
   pcbComponents: PcbComponent[],
   componentId: string,
   db: ReturnType<typeof cju>,
+  index: CircuitJsonPackIndex,
   getNetworkId: (pcbPortId?: string) => string,
   shouldAddInnerObstacles?: boolean,
   sourcePortToPadIds: Map<string, string[]> = new Map(),
@@ -108,7 +250,7 @@ const buildPackedComponent = (
   isStatic = false,
 ): PackedComponent => {
   const padInfos = pcbComponents.flatMap((pc) => {
-    const pads = extractPadInfos(pc, db, getNetworkId)
+    const pads = extractPadInfos(pc, db, getNetworkId, index)
     const margins = chipMarginsMap[pc.pcb_component_id]
     if (!margins) return pads
     return pads.map((p) => ({
@@ -152,7 +294,9 @@ const buildPackedComponent = (
   for (const padInfo of padInfos) {
     if (!padInfo.pcbPortId) continue
 
-    const sourcePortId = db.pcb_port.get(padInfo.pcbPortId)?.source_port_id
+    const sourcePortId = index.pcbPortById.get(
+      padInfo.pcbPortId,
+    )?.source_port_id
     if (!sourcePortId) continue
 
     const existingPadIds = sourcePortToPadIds.get(sourcePortId) ?? []
@@ -175,7 +319,7 @@ const buildPackedComponent = (
   }
 
   const courtyard = extractCourtyardForComponent({
-    db,
+    index,
     pcbComponentIds: pcbComponents.map((pc) => pc.pcb_component_id),
     componentCenter: center,
   })
@@ -193,13 +337,13 @@ const buildPackedComponent = (
 /* recursively collect every pcb_component underneath a tree node */
 const collectPcbComponents = (
   node: any,
-  db: ReturnType<typeof cju>,
+  index: CircuitJsonPackIndex,
 ): PcbComponent[] => {
   if (node.nodeType === "component") {
     const pcbId = node.otherChildElements[0]?.pcb_component_id
-    return pcbId ? [db.pcb_component.get(pcbId)!] : []
+    return pcbId ? [index.pcbComponentById.get(pcbId)!] : []
   }
-  return node.childNodes.flatMap((n: any) => collectPcbComponents(n, db))
+  return node.childNodes.flatMap((n: any) => collectPcbComponents(n, index))
 }
 
 export const convertCircuitJsonToPackOutput = (
@@ -227,25 +371,26 @@ export const convertCircuitJsonToPackOutput = (
     source_group_id: opts.source_group_id,
   })
   const db = cju(circuitJson)
+  const index = buildCircuitJsonPackIndex(circuitJson)
   let unnamedCounter = 0
 
   const sourcePortToPadIds = new Map<string, string[]>()
 
-  const elementsOutsideTree = getElementOutsideTree(db, tree)
+  const elementsOutsideTree = getElementOutsideTree(db, tree, {
+    platedHoles: index.allPlatedHoles,
+    holes: index.allHoles,
+  })
 
   // Extract boundary outline from pcb_board if it exists
-  const pcbBoard = (circuitJson as any[]).find(
-    (item: any) => item.type === "pcb_board",
-  )
-  if (pcbBoard?.outline) {
-    packOutput.boundaryOutline = pcbBoard.outline
+  if (index.pcbBoard?.outline) {
+    packOutput.boundaryOutline = index.pcbBoard.outline
   }
 
   const getNetworkId = (pcbPortId?: string): string => {
     if (pcbPortId) {
-      const pcbPort = db.pcb_port.get(pcbPortId)
+      const pcbPort = index.pcbPortById.get(pcbPortId)
       if (pcbPort) {
-        const sourcePort = db.source_port.get(pcbPort.source_port_id)
+        const sourcePort = index.sourcePortById.get(pcbPort.source_port_id)
         if (sourcePort?.subcircuit_connectivity_map_key) {
           return sourcePort.subcircuit_connectivity_map_key
         }
@@ -316,6 +461,7 @@ export const convertCircuitJsonToPackOutput = (
           [pcbComponent],
           pcbComponent.pcb_component_id,
           db,
+          index,
           getNetworkId,
           shouldAddInnerObstaclesForComp,
           sourcePortToPadIds,
@@ -324,7 +470,7 @@ export const convertCircuitJsonToPackOutput = (
         ),
       )
     } else if (node.nodeType === "group") {
-      const pcbComps = collectPcbComponents(node, db)
+      const pcbComps = collectPcbComponents(node, index)
       if (!pcbComps.length) continue
       for (const pcbComponent of pcbComps) {
         pcbComponentIdsRepresentedByPackedGroups.add(
@@ -340,6 +486,7 @@ export const convertCircuitJsonToPackOutput = (
           pcbComps,
           compId,
           db,
+          index,
           getNetworkId,
           undefined,
           sourcePortToPadIds,
@@ -371,7 +518,7 @@ export const convertCircuitJsonToPackOutput = (
     }
 
     const courtyard = extractCourtyardForComponent({
-      db,
+      index,
       pcbComponentIds: [pcbComponent.pcb_component_id],
       componentCenter: pcbComponent.center,
     })
@@ -390,7 +537,7 @@ export const convertCircuitJsonToPackOutput = (
     }
 
     // Get all pads for this component to determine its bounds
-    const padInfos = extractPadInfos(pcbComponent, db, getNetworkId)
+    const padInfos = extractPadInfos(pcbComponent, db, getNetworkId, index)
 
     if (padInfos.length === 0) continue
 
@@ -431,12 +578,7 @@ export const convertCircuitJsonToPackOutput = (
   const weightedConnections: NonNullable<PackInput["weightedConnections"]> = []
   const seenConnections = new Set<string>()
 
-  const sourceTraces =
-    typeof db.source_trace.list === "function"
-      ? db.source_trace.list()
-      : (circuitJson as any[]).filter((item) => item.type === "source_trace")
-
-  for (const sourceTrace of sourceTraces) {
+  for (const sourceTrace of index.sourceTraces) {
     const connectedPorts = sourceTrace.connected_source_port_ids || []
     const connectedNets = sourceTrace.connected_source_net_ids || []
 
