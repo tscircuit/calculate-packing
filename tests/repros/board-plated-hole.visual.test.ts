@@ -8,13 +8,16 @@ import { convertCircuitJsonToPackOutput } from "../../lib/plumbing/convertCircui
 import { convertPackOutputToPackInput } from "../../lib/plumbing/convertPackOutputToPackInput"
 import { getGraphicsFromPackOutput } from "../../lib/testing/getGraphicsFromPackOutput"
 
+// CH-NEMA17 motor controller, lower-right corner: MH3 and the two current shunts.
+// https://github.com/tscircuit/handbook/tree/0143986714847b2a7891d3873a4f7a48f972e321/guides/product-proposals/source/board
+// Use MH3 as the local origin and repack the shunts instead of fixing their positions.
 const circuitJson = await runTscircuitCode(`
+  const shuntFootprint = "res_p2.9576mm_pw1.2075mm_ph1.701mm_cyw4.6651mm_cyh2.201mm"
   export default () => (
-    <board width="20mm" height="20mm" routingDisabled>
-      <platedhole shape="circle" outerDiameter="6mm" holeDiameter="3.2mm" pcbX={0} pcbY={0} />
-      <resistor name="R1" resistance="1k" footprint="0402" />
-      <resistor name="R2" resistance="2k" footprint="0402" />
-      <capacitor name="C1" capacitance="100nF" footprint="0603" />
+    <board routingDisabled>
+      <platedhole shape="circle" outerDiameter="5.6mm" holeDiameter="3.3mm" pcbX={0} pcbY={0} />
+      <resistor name="R_ISEN_A" resistance="250mohm" footprint={shuntFootprint} connections={{ pin2: "net.GND" }} />
+      <resistor name="R_ISEN_B" resistance="250mohm" footprint={shuntFootprint} connections={{ pin2: "net.GND" }} />
     </board>
   )
 `)
@@ -25,34 +28,42 @@ const packed = pack({
   packPlacementStrategy: "minimum_sum_squared_distance_to_network",
 })
 
-test.failing("components clear the 6 mm mounting hole by 0.5 mm", () => {
-  expect(packed.components).toHaveLength(3)
+test.failing("CH-NEMA17 current shunts clear the M3 mounting hole by 0.5 mm", () => {
   for (const component of packed.components) {
     const { minX, maxX, minY, maxY } = getComponentBounds(component)
-    expect(Math.max(minX, -maxX, minY, -maxY)).toBeGreaterThanOrEqual(3.5)
+    expect(Math.max(minX, -maxX, minY, -maxY)).toBeGreaterThanOrEqual(
+      2.8 + packed.minGap,
+    )
   }
 })
 
-test("packed components relative to the plated mounting hole", async () => {
+test("CH-NEMA17 current shunts beside MH3", async () => {
+  expect(packed.components).toHaveLength(2)
   const graphics = getGraphicsFromPackOutput(packed)
   // Draw the actual copper and drill even when the obstacle is missing.
   graphics.circles = [
     {
       center: { x: 0, y: 0 },
-      radius: 3,
+      radius: 2.8,
       fill: "rgba(217,119,6,0.35)",
     },
     {
       center: { x: 0, y: 0 },
-      radius: 1.6,
+      radius: 1.65,
       fill: "white",
     },
   ]
   graphics.texts = [
+    ...packed.components.map(({ center }) => ({
+      ...center,
+      text: "250 mΩ",
+      fontSize: 0.19,
+      color: "#111827",
+    })),
     {
       x: 0,
       y: 3.5,
-      text: "6 mm plated mounting hole",
+      text: "CH-NEMA17 · MH3 · 5.6 mm copper",
       fontSize: 0.24,
       color: "#92400e",
     },
