@@ -25,7 +25,7 @@ const packed = pack({
   packPlacementStrategy: "minimum_sum_squared_distance_to_network",
 })
 
-test.failing("components clear the 6 mm mounting hole by 0.5 mm", () => {
+test("components clear the 6 mm mounting hole by 0.5 mm", () => {
   expect(packed.components).toHaveLength(3)
   for (const component of packed.components) {
     const { minX, maxX, minY, maxY } = getComponentBounds(component)

@@ -22,34 +22,44 @@ const getRotatedRectBounds = (
 export const getObstacleFromElement = (
   element: AnyCircuitElement,
 ): InputObstacle | undefined => {
-  if (
-    element.type === "pcb_plated_hole" &&
-    element.shape === "circular_hole_with_rect_pad"
-  ) {
-    const { rect_pad_height, rect_pad_width, x, y } = element
-    return {
+  if (element.type === "pcb_plated_hole") {
+    const obstacle = {
       obstacleId: element.pcb_plated_hole_id,
-      absoluteCenter: { x, y },
-      width: rect_pad_width,
-      height: rect_pad_height,
+      absoluteCenter: { x: element.x, y: element.y },
     }
-  }
-
-  if (
-    element.type === "pcb_plated_hole" &&
-    element.shape === "rotated_pill_hole_with_rect_pad"
-  ) {
-    const { rect_pad_height, rect_pad_width, rect_ccw_rotation, x, y } = element
-    const bounds = getRotatedRectBounds(
-      rect_pad_width,
-      rect_pad_height,
-      rect_ccw_rotation,
-    )
-    return {
-      obstacleId: element.pcb_plated_hole_id,
-      absoluteCenter: { x, y },
-      width: bounds.width,
-      height: bounds.height,
+    switch (element.shape) {
+      case "circle":
+        return {
+          ...obstacle,
+          width: element.outer_diameter,
+          height: element.outer_diameter,
+        }
+      case "oval":
+      case "pill":
+        return {
+          ...obstacle,
+          ...getRotatedRectBounds(
+            element.outer_width,
+            element.outer_height,
+            element.ccw_rotation ?? 0,
+          ),
+        }
+      case "circular_hole_with_rect_pad":
+      case "pill_hole_with_rect_pad":
+        return {
+          ...obstacle,
+          width: element.rect_pad_width,
+          height: element.rect_pad_height,
+        }
+      case "rotated_pill_hole_with_rect_pad":
+        return {
+          ...obstacle,
+          ...getRotatedRectBounds(
+            element.rect_pad_width,
+            element.rect_pad_height,
+            element.rect_ccw_rotation,
+          ),
+        }
     }
   }
 

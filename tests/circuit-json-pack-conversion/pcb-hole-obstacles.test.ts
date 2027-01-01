@@ -226,3 +226,66 @@ test("pcb_hole obstacles svg snapshot", async () => {
     getSvgFromGraphicsObject(graphics, { backgroundColor: "white" }),
   ).toMatchSvgSnapshot(import.meta.path)
 })
+
+test.each([
+  {
+    shape: "circle",
+    hole_diameter: 3.2,
+    outer_diameter: 6,
+    width: 6,
+    height: 6,
+  },
+  {
+    shape: "oval",
+    hole_width: 3,
+    hole_height: 1,
+    outer_width: 4,
+    outer_height: 2,
+    ccw_rotation: 90,
+    width: 2,
+    height: 4,
+  },
+  {
+    shape: "pill",
+    hole_width: 3,
+    hole_height: 1,
+    outer_width: 4,
+    outer_height: 2,
+    ccw_rotation: 30,
+    width: 2 * Math.sqrt(3) + 1,
+    height: 2 + Math.sqrt(3),
+  },
+  {
+    shape: "pill_hole_with_rect_pad",
+    hole_width: 3,
+    hole_height: 1,
+    rect_pad_width: 5,
+    rect_pad_height: 2,
+    width: 5,
+    height: 2,
+  },
+])(
+  "board-level $shape plated hole uses its copper bounds",
+  ({ width, height, ...hole }) => {
+    const circuitJson = makeCircuitJson([
+      {
+        type: "pcb_plated_hole",
+        pcb_plated_hole_id: "mount",
+        pcb_component_id: null,
+        x: 2,
+        y: -3,
+        layers: ["top", "bottom"],
+        ...hole,
+      },
+    ])
+    const { obstacles } = convertCircuitJsonToPackOutput(circuitJson)
+    expect(obstacles).toEqual([
+      {
+        obstacleId: "mount",
+        absoluteCenter: { x: 2, y: -3 },
+        width: expect.closeTo(width),
+        height: expect.closeTo(height),
+      },
+    ])
+  },
+)
