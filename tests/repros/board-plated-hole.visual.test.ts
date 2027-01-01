@@ -28,7 +28,7 @@ const packed = pack({
   packPlacementStrategy: "minimum_sum_squared_distance_to_network",
 })
 
-test.failing("CH-NEMA17 current shunts clear the M3 mounting hole by 0.5 mm", () => {
+test("CH-NEMA17 current shunts clear the M3 mounting hole by 0.5 mm", () => {
   for (const component of packed.components) {
     const { minX, maxX, minY, maxY } = getComponentBounds(component)
     expect(Math.max(minX, -maxX, minY, -maxY)).toBeGreaterThanOrEqual(
